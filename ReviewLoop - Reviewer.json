@@ -1,0 +1,4393 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "793995ed-3e0d-488d-ae60-b684bcd2c488",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -32,
+        -64
+      ],
+      "id": "f1edf34d-60dc-4d65-adab-93ef3de6ac84",
+      "name": "Webhook - Actions Airtable",
+      "webhookId": "793995ed-3e0d-488d-ae60-b684bcd2c488"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "7cf752d5-967b-4953-b581-85e232fe8e1b",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/start",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "User Start"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "bef9efee-614f-4d01-a431-a522fbd80705",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "Title",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Books Infos Received"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "generate_reviews",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "e5ff8118-eca0-4556-adfe-1e41db281b4b"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Generate Reviews"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "9608b468-560e-405a-8b9b-05f545faae39",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "notify_reviewers",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Notify Reviewers"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "dedf9e66-b6f2-4218-b336-6478819351a7",
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "accept",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Telegram Accep"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b288059a-c01b-4a44-acef-9aeb7116972b",
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "decline",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Telegram Decline"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "11aa5a7c-25ab-4263-bae3-a88b9046c522",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "remind_reviewers",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Remind Reviewers"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "836b6fe3-7546-4ab2-b9f7-ca4e5118ca5a",
+                    "leftValue": "={{ $json.message.document.mime_type }}",
+                    "rightValue": "image",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Screenshot Received"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "7bb820b1-1c07-46aa-ac0a-83b74ebe153e",
+                    "leftValue": "={{ $json.message.photo?.[0]?.file_id }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Screenshot Received"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c6a42207-79c6-4059-b53b-a600b1b70640",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "human_verified",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Human Verified Screenshot"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -32,
+        176
+      ],
+      "id": "c6121428-550b-443a-8eb0-23057965e58e",
+      "name": "Router - Action Type"
+    },
+    {
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbltb6CSpatIWYMyg",
+          "mode": "list",
+          "cachedResultName": "Books",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tbltb6CSpatIWYMyg"
+        },
+        "id": "={{ $json.body.recordId }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        400,
+        32
+      ],
+      "id": "f16e64cf-38fd-4fd3-993a-c92fe36ee3a4",
+      "name": "Get a record - Book Infos - 2",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Language }}",
+                    "rightValue": "Italian",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "7823437c-0de0-4219-9e11-ff719da78dac"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "🇮🇹 Italian"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "0a15ddc4-93a7-4fe5-bd25-8152b4048ca1",
+                    "leftValue": "={{ $json.Language }}",
+                    "rightValue": "English",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "🇬🇧 English"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        624,
+        32
+      ],
+      "id": "bac9891a-bb28-4988-a395-449af163faef",
+      "name": "Switch - Languages"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json['Telegram User ID'] }}",
+        "text": "=━━━━━━━━━━━━━━━━━━━━\n\n\n📚 *Nuovo Libro Disponibile!*  \n\n📖 *Titolo:*  {{ $('Get a record - Book Infos - 2').item.json.Title }}: {{ $('Get a record - Book Infos - 2').item.json.Subitle }}\n\n\nTi piacerebbe recensire questo libro?\n\n\n━━━━━━━━━━━━━━━━━━━━",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "✅ Si",
+                    "additionalFields": {
+                      "callback_data": "=accept_{{ $('Get a record - Book Infos - 2').all()[0].json['ASIN (Amazon)'] }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "❌ No grazie",
+                    "additionalFields": {
+                      "callback_data": "=decline_{{ $('Get a record - Book Infos - 2').all()[0].json['ASIN (Amazon)'] }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1120,
+        -288
+      ],
+      "id": "6c867041-6365-46ae-a926-49c73d9a808e",
+      "name": "Send a text message - Italian",
+      "webhookId": "02be7811-3f36-41fe-a873-1fedac22997c",
+      "alwaysOutputData": true,
+      "credentials": {
+        "telegramApi": {
+          "id": "WOw8tMOdnaEqNYGI",
+          "name": "Review Loop Bot - Reviewer"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblWskXPCtDw6YPUN",
+          "mode": "list",
+          "cachedResultName": "Reviewers",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tblWskXPCtDw6YPUN"
+        },
+        "filterByFormula": "=AND({Language} = '🇮🇹 Italian', {Status} = 'active')",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        624,
+        -304
+      ],
+      "id": "bd12d7fa-0e10-4d01-8d8e-50bb847ddfe8",
+      "name": "Search records - Get Italian Reviewers",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        880,
+        -304
+      ],
+      "id": "024d62e4-b6f0-45db-a99b-1c8f6b4b4ef4",
+      "name": "Loop Over Items - Notify Reviewers"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbltb6CSpatIWYMyg",
+          "mode": "list",
+          "cachedResultName": "Books",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tbltb6CSpatIWYMyg"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Reviewers Notified": true,
+            "id": "={{ $('Get a record - Book Infos - 2').first().json.id }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "ASIN (Amazon)",
+              "displayName": "ASIN (Amazon)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Actions",
+              "displayName": "Actions",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "⏸️ Awaiting Instructions",
+                  "value": "⏸️ Awaiting Instructions"
+                },
+                {
+                  "name": "🤖 Generate Reviews",
+                  "value": "🤖 Generate Reviews"
+                },
+                {
+                  "name": "📣 Notify Reviewers",
+                  "value": "📣 Notify Reviewers"
+                },
+                {
+                  "name": "🎉 Completed",
+                  "value": "🎉 Completed"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Subtitle",
+              "displayName": "Subtitle",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Product URL",
+              "displayName": "Product URL",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Price",
+              "displayName": "Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Language",
+              "displayName": "Language",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Nb Reviewers Needed",
+              "displayName": "Nb Reviewers Needed",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Reviews Generated",
+              "displayName": "Reviews Generated",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Reviewers Notified",
+              "displayName": "Reviewers Notified",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "All Reviews Verified",
+              "displayName": "All Reviews Verified",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "All Payment Sent",
+              "displayName": "All Payment Sent",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1136,
+        -480
+      ],
+      "id": "af4a4b3a-d169-4e23-82e2-d24e2a1dc828",
+      "name": "Update record - Reviewers Notified",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $('Extract Callback Data').first().json;\n\nconst callbackData = data.callback_data || '';\nconst parts = callbackData.split('_');\nconst action = parts[0];\nconst bookAsin = parts.slice(1).join('_');\n\nreturn [{\n  json: {\n    action,\n    book_asin: bookAsin,\n    telegram_user_id: data.telegram_user_id,\n    telegram_username: data.telegram_username,\n    telegram_first_name: data.telegram_first_name,\n    callback_query_id: data.callback_query_id,\n    chat_id: data.chat_id,\n    message_id: data.message_id,\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        288
+      ],
+      "id": "2ccc5e9f-04b5-4605-b359-b171dd88395a",
+      "name": "Parse Callback"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbltb6CSpatIWYMyg",
+          "mode": "list",
+          "cachedResultName": "Books",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tbltb6CSpatIWYMyg"
+        },
+        "filterByFormula": "={ASIN (Amazon)} = '{{ $('Parse Callback').first().json.book_asin }}'",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1136,
+        288
+      ],
+      "id": "264716a5-9579-4128-b287-e1cca371d038",
+      "name": "Search records - Get Book Info",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblWskXPCtDw6YPUN",
+          "mode": "list",
+          "cachedResultName": "Reviewers",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tblWskXPCtDw6YPUN"
+        },
+        "filterByFormula": "={Telegram User ID} = '{{ $json.telegram_user_id }}'",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        976,
+        288
+      ],
+      "id": "14646124-be52-4f42-ac27-eed0a4eefbe8",
+      "name": "Search records - Search Reviewer",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl2kEmjwziLPrUGw",
+          "mode": "list",
+          "cachedResultName": "Assignments",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tbl2kEmjwziLPrUGw"
+        },
+        "filterByFormula": "={Book ID} = '{{ $('Parse Callback').first().json.book_asin }}'",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1296,
+        288
+      ],
+      "id": "4a5ef312-17f4-4f7f-ad07-f6bf9a49fd00",
+      "name": "Search records - Count Existing Assignments",
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const bookInfo = $('Search records - Get Book Info').first().json;\nconst existingAssignments = $('Search records - Count Existing Assignments').all();\n\n// Filtrer les items vides (ceux sans id)\nconst validAssignments = existingAssignments.filter(item => item.json.id);\n\n// Correction: utiliser le bon nom de champ\nconst quota = bookInfo['Nb Reviewers Needed'] || bookInfo['Nb Reviewers'] || bookInfo.n_reviewers || 10;\nconst currentCount = validAssignments.length;\nconst spotsAvailable = currentCount < quota;\n\nreturn [{\n  json: {\n    spots_available: spotsAvailable,\n    current_count: currentCount,\n    quota: quota,\n    spots_left: quota - currentCount\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1456,
+        288
+      ],
+      "id": "77286ac7-f4b3-4cc3-9c4a-31aac42d9222",
+      "name": "Check Quota"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b45697ee-431d-46f6-850e-73ca2c826147",
+              "leftValue": "={{ $json.spots_available }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1616,
+        288
+      ],
+      "id": "ca37baa1-ada7-4f07-a92f-80d907495d3d",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl2kEmjwziLPrUGw",
+          "mode": "list",
+          "cachedResultName": "Assignments",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tbl2kEmjwziLPrUGw"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Confirmed": true,
+            "Book ID": "={{ $('Parse Callback').first().json.book_asin }}",
+            "Reviewer ID": "={{ [$('Search records - Search Reviewer').first().json['id']] }}",
+            "Generation ID": "={{ $json['Generation ID'] }}",
+            "Book Price": 0,
+            "Assignment ID": "=ass_{{ $('Search records - Search Reviewer').first().json['Reviewer ID'] }}_{{ Date.now() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Assignment ID",
+              "displayName": "Assignment ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Book ID",
+              "displayName": "Book ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Reviewer ID",
+              "displayName": "Reviewer ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Generation ID",
+              "displayName": "Generation ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Notified At",
+              "displayName": "Notified At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Confirmed",
+              "displayName": "Confirmed",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Book Price",
+              "displayName": "Book Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Purchased At",
+              "displayName": "Purchased At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Wait Until",
+              "displayName": "Wait Until",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Ready for Reminder",
+              "displayName": "Ready for Reminder",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Proof Screenshot Drive",
+              "displayName": "Proof Screenshot Drive",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Human Verified Screenshot",
+              "displayName": "Human Verified Screenshot",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Payment Sent",
+              "displayName": "Payment Sent",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Notified",
+                  "value": "Notified"
+                },
+                {
+                  "name": "Submitted",
+                  "value": "Submitted"
+                },
+                {
+                  "name": "Waiting",
+                  "value": "Waiting"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Link to Reviewers",
+              "displayName": "Link to Reviewers",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        2016,
+        192
+      ],
+      "id": "e914f64a-fbda-4549-b5a2-4f85043687e4",
+      "name": "Create a record - Assignment",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblgqkL7ZYQfaT2bq",
+          "mode": "list",
+          "cachedResultName": "Generated Reviews",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tblgqkL7ZYQfaT2bq"
+        },
+        "filterByFormula": "=AND({ASIN (Amazon)} = '{{ $('Parse Callback').first().json.book_asin }}', {Status} = 'Generated')",
+        "returnAll": false,
+        "limit": 1,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1808,
+        192
+      ],
+      "id": "c65d78d3-938e-4514-ba10-67bba439ce48",
+      "name": "Search records - Get Reviews",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblgqkL7ZYQfaT2bq",
+          "mode": "list",
+          "cachedResultName": "Generated Reviews",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tblgqkL7ZYQfaT2bq"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "Assigned",
+            "Reviewer ID": "={{ $('Search records - Search Reviewer').first().json['Reviewer ID'] }}",
+            "Generation ID": "={{ $('Search records - Get Reviews').item.json['Generation ID'] }}"
+          },
+          "matchingColumns": [
+            "Generation ID"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Generation ID",
+              "displayName": "Generation ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "ASIN (Amazon)",
+              "displayName": "ASIN (Amazon)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Reviewer ID",
+              "displayName": "Reviewer ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Rating",
+              "displayName": "Rating",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "5 stars",
+                  "value": "5 stars"
+                },
+                {
+                  "name": "4 stars",
+                  "value": "4 stars"
+                },
+                {
+                  "name": "3 stars",
+                  "value": "3 stars"
+                },
+                {
+                  "name": "2 stars",
+                  "value": "2 stars"
+                },
+                {
+                  "name": "1 stars",
+                  "value": "1 stars"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Generated",
+                  "value": "Generated"
+                },
+                {
+                  "name": "Assigned",
+                  "value": "Assigned"
+                },
+                {
+                  "name": "Published",
+                  "value": "Published"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Review Title",
+              "displayName": "Review Title",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Review Text",
+              "displayName": "Review Text",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        2224,
+        192
+      ],
+      "id": "2f52d9ae-cf52-4435-b67a-7b53f12022ed",
+      "name": "Update record - Mark Assigned",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $('Parse Callback').first().json.telegram_user_id }}",
+        "messageId": "={{ $('Edit a text message').first().json.result.message_id }}",
+        "text": "=━━━━━━━━━━━━━━━━━━\n\n\n😔 *Sorry, all spots are taken!*\n\nThank you for your interest, but all reviewer spots for this book have been filled.\n\nWe'll notify you when a new book is available!\n\n\n━━━━━━━━━━━━━━━━━━\n",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1808,
+        384
+      ],
+      "id": "5da65aea-46c3-4b44-ad76-6e404c16750e",
+      "name": "Send a text message - Decline",
+      "webhookId": "c4d1d06c-cd6f-4edb-8697-bc026b970ef5",
+      "credentials": {
+        "telegramApi": {
+          "id": "WOw8tMOdnaEqNYGI",
+          "name": "Review Loop Bot - Reviewer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl2kEmjwziLPrUGw",
+          "mode": "list",
+          "cachedResultName": "Assignments",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tbl2kEmjwziLPrUGw"
+        },
+        "id": "={{ $json.body.recordId }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        400,
+        752
+      ],
+      "id": "672a1e25-54bc-4bec-8d70-ca4c751b48bc",
+      "name": "Get a record - Get Assignments",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblWskXPCtDw6YPUN",
+          "mode": "list",
+          "cachedResultName": "Reviewers",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tblWskXPCtDw6YPUN"
+        },
+        "id": "={{ $json['Reviewer ID'][0] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        608,
+        752
+      ],
+      "id": "7d5e5d92-00c2-4488-a03b-68ecc872280d",
+      "name": "Search records - Get Reviewer",
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblgqkL7ZYQfaT2bq",
+          "mode": "list",
+          "cachedResultName": "Generated Reviews",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tblgqkL7ZYQfaT2bq"
+        },
+        "filterByFormula": "={Generation ID} = '{{ $('Get a record - Get Assignments').first().json['Generation ID'] }}'",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        816,
+        752
+      ],
+      "id": "9c3b5e34-4423-493e-a182-e34fada6429b",
+      "name": "Search records - Get Review",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbltb6CSpatIWYMyg",
+          "mode": "list",
+          "cachedResultName": "Books",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tbltb6CSpatIWYMyg"
+        },
+        "filterByFormula": "={ASIN (Amazon)} = '{{ $('Get a record - Get Assignments').first().json['Book ID'] }}'",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1008,
+        752
+      ],
+      "id": "5a74a211-1d75-4dde-a9ec-8fbeabff7830",
+      "name": "Search records - Get Book",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Search records - Get Reviewer').item.json['Telegram User ID'] }}",
+        "text": "=━━━━━━━━━━━━━━━━━━\n\n⏰ *Time to post your review!*\n\nPerfect, now you can post your review on Amazon. Once it’s live, please send us a screenshot here.\n\n📖 *Book:* {{ $json['Book Title'] }}\n🔗 *Link:* {{ $json['Product URL'] }}\n\n📝 *Your review to post:*\n\n*Title* : {{ $('Search records - Get Review').item.json['Review Title'] }}\n*Text* : {{ $('Search records - Get Review').item.json['Review Text'] }}\n\n⭐ *Rating:* {{ $('Search records - Get Review').item.json.Rating }}\n\nReminder: Once your review is live on Amazon, please send us a screenshot here as proof!\n\n━━━━━━━━━━━━━━━━━━",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1200,
+        752
+      ],
+      "id": "3b2758ec-6ab9-4bfe-b4ab-b03315750b88",
+      "name": "Send a text message",
+      "webhookId": "7a5b46f0-431e-4eb4-8ddd-e4fc978d5bce",
+      "credentials": {
+        "telegramApi": {
+          "id": "WOw8tMOdnaEqNYGI",
+          "name": "Review Loop Bot - Reviewer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const message = $input.first().json.message;\n\nconst telegramUserId = message.from.id;\nconst telegramUsername = message.from.username || '';\n\n// Get file_id (photo or document)\nlet fileId = '';\nif (message.photo && message.photo.length > 0) {\n  // Photo: get the largest version (last in array)\n  fileId = message.photo[message.photo.length - 1].file_id;\n} else if (message.document) {\n  fileId = message.document.file_id;\n}\n\nreturn [{\n  json: {\n    telegram_user_id: telegramUserId,\n    telegram_username: telegramUsername,\n    file_id: fileId\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        400,
+        944
+      ],
+      "id": "e908a55d-3186-4abb-8e68-6ed347ec69d6",
+      "name": "Parse Screenshot"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblWskXPCtDw6YPUN",
+          "mode": "list",
+          "cachedResultName": "Reviewers",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tblWskXPCtDw6YPUN"
+        },
+        "filterByFormula": "={Telegram User ID} = '{{ $json.telegram_user_id }}'",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        608,
+        944
+      ],
+      "id": "ae3c61b2-1be7-4892-a640-53aa7e46ac2b",
+      "name": "Search records - Search Reviewer1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl2kEmjwziLPrUGw",
+          "mode": "list",
+          "cachedResultName": "Assignments",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tbl2kEmjwziLPrUGw"
+        },
+        "filterByFormula": "=AND({Reviewer ID} = '{{ $('Search records - Search Reviewer1').first().json['Reviewer ID'] }}', OR({Status} = 'Ready to Post', {Status} = 'Waiting'))",
+        "returnAll": false,
+        "limit": 1,
+        "options": {},
+        "sort": {
+          "property": [
+            {
+              "field": "Notified At",
+              "direction": "desc"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        816,
+        944
+      ],
+      "id": "379b8b88-64ae-4e84-b5e5-3f0cd1bf866f",
+      "name": "Search records",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://api.telegram.org/bot8565717286:AAGxd6O0aGG6SuggrbFeKKnRKWH7aVLAX8k/getFile?file_id={{ $('Parse Screenshot').first().json.file_id }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1008,
+        944
+      ],
+      "id": "ebb533e7-31bb-4e51-8736-c976fc7c77aa",
+      "name": "Get File Path"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.telegram.org/file/bot8565717286:AAGxd6O0aGG6SuggrbFeKKnRKWH7aVLAX8k/{{ $json.result.file_path }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1200,
+        944
+      ],
+      "id": "49873e90-c61b-405c-bd6e-496adb94fc34",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "name": "=screenshot_{{ $('Parse Screenshot').first().json.telegram_user_id }}_{{ Date.now() }}.jpg",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1Sl7iCpM35WfaRCg9KKohJgnPdA9P8iQd",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1408,
+        944
+      ],
+      "id": "954d63a0-4b91-42ec-b0c1-0ffdabfc610f",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "UKERbkTHVt0DETTJ",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl2kEmjwziLPrUGw",
+          "mode": "list",
+          "cachedResultName": "Assignments",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tbl2kEmjwziLPrUGw"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Search records').item.json.id }}",
+            "Proof Screenshot Drive": "=https://drive.google.com/file/d/{{ $json.id }}/view",
+            "Status": "Submitted"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Assignment ID",
+              "displayName": "Assignment ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Book ID",
+              "displayName": "Book ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Reviewer ID",
+              "displayName": "Reviewer ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Generation ID",
+              "displayName": "Generation ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Notified At",
+              "displayName": "Notified At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Confirmed",
+              "displayName": "Confirmed",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Book Price",
+              "displayName": "Book Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Refund Sent",
+              "displayName": "Refund Sent",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Purchased At",
+              "displayName": "Purchased At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Wait Until",
+              "displayName": "Wait Until",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Ready for Reminder",
+              "displayName": "Ready for Reminder",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Proof Screenshot Drive",
+              "displayName": "Proof Screenshot Drive",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Human Verified Screenshot",
+              "displayName": "Human Verified Screenshot",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Notified",
+                  "value": "Notified"
+                },
+                {
+                  "name": "Submitted",
+                  "value": "Submitted"
+                },
+                {
+                  "name": "Waiting",
+                  "value": "Waiting"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1616,
+        944
+      ],
+      "id": "6b6f9bd4-4988-43e0-9c0b-512d962b38bf",
+      "name": "Update record - Proof of Screenshot",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblWskXPCtDw6YPUN",
+          "mode": "list",
+          "cachedResultName": "Reviewers",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tblWskXPCtDw6YPUN"
+        },
+        "filterByFormula": "=AND({Language} = '🇬🇧 English', {Status} = 'active')",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        992,
+        48
+      ],
+      "id": "72169fa0-bda3-4f72-b0fe-2bf14d93ff50",
+      "name": "Search records - Get Italian Reviewers1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1312,
+        -80
+      ],
+      "id": "e4ab2545-092e-4942-8ea8-f796e3418484",
+      "name": "Loop Over Items - Notify Reviewers1"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbltb6CSpatIWYMyg",
+          "mode": "list",
+          "cachedResultName": "Books",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tbltb6CSpatIWYMyg"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Reviewers Notified": true,
+            "id": "={{ $('Get a record - Book Infos - 2').first().json.id }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "ASIN (Amazon)",
+              "displayName": "ASIN (Amazon)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Actions",
+              "displayName": "Actions",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "⏸️ Awaiting Instructions",
+                  "value": "⏸️ Awaiting Instructions"
+                },
+                {
+                  "name": "🤖 Generate Reviews",
+                  "value": "🤖 Generate Reviews"
+                },
+                {
+                  "name": "📣 Notify Reviewers",
+                  "value": "📣 Notify Reviewers"
+                },
+                {
+                  "name": "🎉 Completed",
+                  "value": "🎉 Completed"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Subtitle",
+              "displayName": "Subtitle",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Product URL",
+              "displayName": "Product URL",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Price",
+              "displayName": "Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Language",
+              "displayName": "Language",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Nb Reviewers Needed",
+              "displayName": "Nb Reviewers Needed",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Reviews Generated",
+              "displayName": "Reviews Generated",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Reviewers Notified",
+              "displayName": "Reviewers Notified",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "All Reviews Verified",
+              "displayName": "All Reviews Verified",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "All Payment Sent",
+              "displayName": "All Payment Sent",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1520,
+        -256
+      ],
+      "id": "49fc9f89-8c2c-4ea3-b37e-f97ad473c889",
+      "name": "Update record - Reviewers Notified1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $json.chat_id }}",
+        "messageId": "={{ $json.message_id }}",
+        "text": "=━━━━━━━━━━━━━━━━━━\n\n\n⏳ Checking availability\n\nPlease wait while we verify if spots are still available.\n\n\n━━━━━━━━━━━━━━━━━━\n",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        624,
+        288
+      ],
+      "id": "6868dc20-075d-437e-8cfe-93e5fd5233a4",
+      "name": "Edit a text message",
+      "webhookId": "3ff70fb8-fb92-45a2-aaf1-782f9c4683f9",
+      "credentials": {
+        "telegramApi": {
+          "id": "WOw8tMOdnaEqNYGI",
+          "name": "Review Loop Bot - Reviewer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $json.callback_query.message.chat.id }}",
+        "messageId": "={{ $json.callback_query.message.message_id }}",
+        "text": "=━━━━━━━━━━━━━━━━━━\n\n\n👋 No problem!\n\nThanks for letting us know. We'll notify you when a new book is available.\n\nSee you soon!\n\n\n━━━━━━━━━━━━━━━━━━\n",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        400,
+        512
+      ],
+      "id": "caac30cf-fa42-461e-905e-4a4fefedbafd",
+      "name": "Edit a text message1",
+      "webhookId": "3ff70fb8-fb92-45a2-aaf1-782f9c4683f9",
+      "credentials": {
+        "telegramApi": {
+          "id": "WOw8tMOdnaEqNYGI",
+          "name": "Review Loop Bot - Reviewer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger - Admin').item.json.message.chat.id }}",
+        "text": "=━━━━━━━━━━━━━━━━━━━━\n\n\n👋 Welcome to Review Loop!\n\nYou're now connected and ready to receive book review opportunities.\n\nWhen a new book is available, you'll receive a notification here with:\n\nSee you soon!\n\n━━━━━━━━━━━━━━━━━━━━",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        416,
+        -368
+      ],
+      "id": "1b29b939-fa07-40e0-860b-f48b564f8e6e",
+      "name": "Reviewer Start",
+      "webhookId": "81728c0f-3f06-4a2f-b0ff-557dbbc33133",
+      "credentials": {
+        "telegramApi": {
+          "id": "WOw8tMOdnaEqNYGI",
+          "name": "Review Loop Bot - Reviewer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "callback_query",
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -240,
+        288
+      ],
+      "id": "b31e7949-4084-4412-87d6-c6b23d4a9dfb",
+      "name": "Telegram Trigger - Admin",
+      "webhookId": "78027b7d-8608-4c6f-ba5f-ee60996656c2",
+      "credentials": {
+        "telegramApi": {
+          "id": "WOw8tMOdnaEqNYGI",
+          "name": "Review Loop Bot - Reviewer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $json;\n\nif (!data.callback_query) {\n  throw new Error('No callback_query in input');\n}\n\n// On conserve toutes les données nécessaires\nreturn [{\n  json: {\n    // Données pour Edit a text message\n    chat_id: data.callback_query.message.chat.id,\n    message_id: data.callback_query.message.message_id,\n    \n    // Données pour Parse Callback (plus tard dans le flux)\n    callback_data: data.callback_query.data,\n    telegram_user_id: data.callback_query.from.id,\n    telegram_username: data.callback_query.from.username || '',\n    telegram_first_name: data.callback_query.from.first_name || '',\n    callback_query_id: data.callback_query.id,\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        400,
+        288
+      ],
+      "id": "61de6747-cbdb-41d6-8e69-8bf0776399f6",
+      "name": "Extract Callback Data"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json['Telegram User ID'] }}",
+        "text": "=━━━━━━━━━━━━━━━━━━\n\n\n📚 *New Book Available!*  \n\n📖 *Title:*  {{ $('Get a record - Book Infos - 2').item.json.Title }}: {{ $('Get a record - Book Infos - 2').item.json.Subitle }}\n🔗 *Price* {{ $('Get a record - Book Infos - 2').item.json.Price }}\n\n\nWould you like to review this book?\n\n\n━━━━━━━━━━━━━━━━━━",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "✅ Yes",
+                    "additionalFields": {
+                      "callback_data": "=accept_{{ $('Get a record - Book Infos - 2').all()[0].json['ASIN (Amazon)'] }}"
+                    }
+                  },
+                  {
+                    "text": "❌ No thanks",
+                    "additionalFields": {
+                      "callback_data": "=decline_{{ $('Get a record - Book Infos - 2').all()[0].json['ASIN (Amazon)'] }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1504,
+        -64
+      ],
+      "id": "b6c1ddda-2333-4150-897e-705ba917a021",
+      "name": "Send a text message - English",
+      "webhookId": "02be7811-3f36-41fe-a873-1fedac22997c",
+      "credentials": {
+        "telegramApi": {
+          "id": "WOw8tMOdnaEqNYGI",
+          "name": "Review Loop Bot - Reviewer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c080122c-aaf5-45fe-934a-4febcf0cf58b",
+              "leftValue": "={{ $('Search records - Get Book Info').first().json.Price }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2432,
+        192
+      ],
+      "id": "cc449b93-26e2-4c8b-80d7-30f6d80f3163",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $('Parse Callback').first().json.telegram_user_id }}",
+        "messageId": "={{ $('Edit a text message').item.json.result.message_id }}",
+        "text": "=━━━━━━━━━━━━━━━━━━\n\n\n✅ Assignment Confirmed!\n\n📖 Next step: Purchase the book for {{ $('Search records - Get Book Info').first().json['Price'] }}€\n🔗 {{ $('Search records - Get Book Info').first().json['Product URL'] }}\n\n⏳ Important: In 3–4 days, you will receive another message with the exact review text to post.\n\n⚠️ DO NOT POST ANY REVIEW NOW. Wait for our next notification.\n\n\n━━━━━━━━━━━━━━━━━━\n",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2672,
+        80
+      ],
+      "id": "35acdb4a-d36d-4e0b-84d0-9718a66c9cd3",
+      "name": "Send a text message - Download the Free Book1",
+      "webhookId": "d3066e10-0ad5-4e15-8c23-abe785a23e59",
+      "credentials": {
+        "telegramApi": {
+          "id": "WOw8tMOdnaEqNYGI",
+          "name": "Review Loop Bot - Reviewer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl2kEmjwziLPrUGw",
+          "mode": "list",
+          "cachedResultName": "Assignments",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tbl2kEmjwziLPrUGw"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Book Price": "={{ $('Search records - Get Book Info').first().json['Price'] }}",
+            "Wait Until": "={{ $now.plus(3, 'days').format('yyyy-MM-dd') }}",
+            "Purchased At": "={{ $now.toISO() }}",
+            "Status": "Waiting",
+            "id": "={{ $('Create a record - Assignment').first().json.id }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Assignment ID",
+              "displayName": "Assignment ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Book ID",
+              "displayName": "Book ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Reviewer ID",
+              "displayName": "Reviewer ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Generation ID",
+              "displayName": "Generation ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Notified At",
+              "displayName": "Notified At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Confirmed",
+              "displayName": "Confirmed",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Book Price",
+              "displayName": "Book Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Refund Sent",
+              "displayName": "Refund Sent",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Purchased At",
+              "displayName": "Purchased At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Wait Until",
+              "displayName": "Wait Until",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Ready for Reminder",
+              "displayName": "Ready for Reminder",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Proof Screenshot Drive",
+              "displayName": "Proof Screenshot Drive",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Human Verified Screenshot",
+              "displayName": "Human Verified Screenshot",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Notified",
+                  "value": "Notified"
+                },
+                {
+                  "name": "Submitted",
+                  "value": "Submitted"
+                },
+                {
+                  "name": "Waiting",
+                  "value": "Waiting"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        2880,
+        256
+      ],
+      "id": "1c162808-bddb-409e-9f56-12ec714c352d",
+      "name": "Update record1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblcZpgCCmfNDdkO8",
+          "mode": "list",
+          "cachedResultName": "Payments",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tblcZpgCCmfNDdkO8"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "payment_id": "==pay_{{ $('Create a record - Assignment').item.json.fields['Assignment ID'] }}_{{ Date.now() }}",
+            "reviewer_id": "=={{ $('Search records - Search Reviewer').first().json['Reviewer ID'] }}",
+            "total_amount": "={{ $('Search records - Get Book Info').first().json.Price }}",
+            "payment_status": "Pending"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "payment_id",
+              "displayName": "payment_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "reviewer_id",
+              "displayName": "reviewer_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "type_payment",
+              "displayName": "type_payment",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Send Refund",
+              "displayName": "Send Refund",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Refund Sent",
+              "displayName": "Refund Sent",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "total_amount",
+              "displayName": "total_amount",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "payment_status",
+              "displayName": "payment_status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Pending",
+                  "value": "Pending"
+                },
+                {
+                  "name": "Done",
+                  "value": "Done"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "paid_at",
+              "displayName": "paid_at",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "transaction_id",
+              "displayName": "transaction_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Created Time",
+              "displayName": "Created Time",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        3088,
+        256
+      ],
+      "id": "8909837b-3170-45cd-b771-988178e5cf84",
+      "name": "Create a record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        992,
+        -192
+      ],
+      "id": "a431adf2-f9a4-4c3c-99ee-e51f289040c9",
+      "name": "Wait",
+      "webhookId": "bcdf5002-4a92-49a1-a78c-2d783ad43e08"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1376,
+        80
+      ],
+      "id": "04faad8d-8e93-4b53-915a-07fc614fb769",
+      "name": "Wait1",
+      "webhookId": "5e3c4065-04d0-4f1e-add4-bfec9ea0a386"
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $('Parse Callback').first().json.telegram_user_id }}",
+        "messageId": "={{ $('Edit a text message').item.json.result.message_id }}",
+        "text": "=━━━━━━━━━━━━━━━━━━\n\n\n✅ *Assignment Confirmed!*\n\n📖 *Next step:* Purchase the book for {{ $('Search records - Get Book Info').first().json['Price'] }}€\n🔗 {{ $('Search records - Get Book Info').first().json['Product URL'] }}\n\n💳 *Important*: You don’t need to worry about the purchase cost. While you proceed with the purchase, a member of our team is already refunding the full book price.\n\n⏳ *Important:* In 3–4 days, you will receive another message with the exact review text to post.\n\n⚠️ *DO NOT POST ANY REVIEW NOW.* Wait for our next notification.\n\n\n━━━━━━━━━━━━━━━━━━\n",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2672,
+        256
+      ],
+      "id": "b489e270-5459-42ac-acf6-f1573b13faf9",
+      "name": "Send a text message - Download the Paid Book",
+      "webhookId": "d3066e10-0ad5-4e15-8c23-abe785a23e59",
+      "credentials": {
+        "telegramApi": {
+          "id": "WOw8tMOdnaEqNYGI",
+          "name": "Review Loop Bot - Reviewer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl2kEmjwziLPrUGw",
+          "mode": "list",
+          "cachedResultName": "Assignments",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tbl2kEmjwziLPrUGw"
+        },
+        "id": "={{ $json.body.recordId }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        384,
+        1248
+      ],
+      "id": "eea6ef11-8543-4a77-9015-2bf9fe6c3159",
+      "name": "Get Assignment - Human Verified",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblWskXPCtDw6YPUN",
+          "mode": "list",
+          "cachedResultName": "Reviewers",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tblWskXPCtDw6YPUN"
+        },
+        "id": "={{ $json['Reviewer ID'][0] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        592,
+        1248
+      ],
+      "id": "edd21d3b-647c-4b11-baac-1efd90984205",
+      "name": "Get Reviewer - Human Verified",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c63c19ad-ddfd-44d7-8db5-a5f2b3589c69",
+              "leftValue": "={{ $json['Verified Reviews'] }}",
+              "rightValue": "={{ $json['Batch Size'] }}",
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        800,
+        1248
+      ],
+      "id": "f266672e-527f-4e45-8954-7a68c70c7b01",
+      "name": "If - Batch Complete"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblcZpgCCmfNDdkO8",
+          "mode": "list",
+          "cachedResultName": "Payments",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tblcZpgCCmfNDdkO8"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "payment_id": "=pay_batch_{{ $('Get Reviewer - Human Verified').first().json['Reviewer ID'] }}_{{ Date.now() }}",
+            "reviewer_id": "={{ $('Get Reviewer - Human Verified').first().json['Reviewer ID'] }}",
+            "type_payment": "batch",
+            "total_amount": "={{ $('Get Reviewer - Human Verified').first().json['Batch Amount'] }}",
+            "payment_status": "Pending"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "payment_id",
+              "displayName": "payment_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "reviewer_id",
+              "displayName": "reviewer_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "type_payment",
+              "displayName": "type_payment",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "total_amount",
+              "displayName": "total_amount",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "payment_status",
+              "displayName": "payment_status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Pending",
+                  "value": "Pending"
+                },
+                {
+                  "name": "Done",
+                  "value": "Done"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "paid_at",
+              "displayName": "paid_at",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "transaction_id",
+              "displayName": "transaction_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Created Time",
+              "displayName": "Created Time",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1008,
+        1120
+      ],
+      "id": "6faf9b87-d104-47fa-b282-ee9b30235224",
+      "name": "Create Payment - Batch",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl2kEmjwziLPrUGw",
+          "mode": "list",
+          "cachedResultName": "Assignments",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tbl2kEmjwziLPrUGw"
+        },
+        "filterByFormula": "=AND({Reviewer ID} = '{{ $('Get Reviewer - Human Verified').first().json['Reviewer ID'] }}', {Human Verified Screenshot} = TRUE(), {Payment Sent} = FALSE())",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1216,
+        1120
+      ],
+      "id": "64a318f5-f97f-4928-869c-cf774c5c4bd0",
+      "name": "Get Assignments - To Pay",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1424,
+        1120
+      ],
+      "id": "137fadf5-ca6a-4b3f-9a36-245279bb2302",
+      "name": "Loop - Update Assignments"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl2kEmjwziLPrUGw",
+          "mode": "list",
+          "cachedResultName": "Assignments",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tbl2kEmjwziLPrUGw"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "Payment Sent": true
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Assignment ID",
+              "displayName": "Assignment ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Book ID",
+              "displayName": "Book ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Reviewer ID",
+              "displayName": "Reviewer ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Generation ID",
+              "displayName": "Generation ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Notified At",
+              "displayName": "Notified At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Confirmed",
+              "displayName": "Confirmed",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Book Price",
+              "displayName": "Book Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Send Refund",
+              "displayName": "Send Refund",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Refund Sent",
+              "displayName": "Refund Sent",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Purchased At",
+              "displayName": "Purchased At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Wait Until",
+              "displayName": "Wait Until",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Ready for Reminder",
+              "displayName": "Ready for Reminder",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Proof Screenshot Drive",
+              "displayName": "Proof Screenshot Drive",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Human Verified Screenshot",
+              "displayName": "Human Verified Screenshot",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Payment Sent",
+              "displayName": "Payment Sent",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Notified",
+                  "value": "Notified"
+                },
+                {
+                  "name": "Submitted",
+                  "value": "Submitted"
+                },
+                {
+                  "name": "Waiting",
+                  "value": "Waiting"
+                }
+              ],
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Link to Reviewers",
+              "displayName": "Link to Reviewers",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1616,
+        1248
+      ],
+      "id": "f8f7c5ed-a350-4a66-b0bd-b334b746c3ab",
+      "name": "Update Assignment - Payment Sent",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbl2kEmjwziLPrUGw",
+          "mode": "list",
+          "cachedResultName": "Assignments",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tbl2kEmjwziLPrUGw"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Book Price": "={{ $('Search records - Get Book Info').first().json['Price'] }}",
+            "Wait Until": "={{ $now.plus(3, 'days').format('yyyy-MM-dd') }}",
+            "Purchased At": "={{ $now.toISO() }}",
+            "Status": "Waiting",
+            "id": "={{ $('Create a record - Assignment').first().json.id }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Assignment ID",
+              "displayName": "Assignment ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Book ID",
+              "displayName": "Book ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Reviewer ID",
+              "displayName": "Reviewer ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Generation ID",
+              "displayName": "Generation ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Notified At",
+              "displayName": "Notified At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Confirmed",
+              "displayName": "Confirmed",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Book Price",
+              "displayName": "Book Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Refund Sent",
+              "displayName": "Refund Sent",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Purchased At",
+              "displayName": "Purchased At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Wait Until",
+              "displayName": "Wait Until",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Ready for Reminder",
+              "displayName": "Ready for Reminder",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Proof Screenshot Drive",
+              "displayName": "Proof Screenshot Drive",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Human Verified Screenshot",
+              "displayName": "Human Verified Screenshot",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Notified",
+                  "value": "Notified"
+                },
+                {
+                  "name": "Submitted",
+                  "value": "Submitted"
+                },
+                {
+                  "name": "Waiting",
+                  "value": "Waiting"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        2880,
+        80
+      ],
+      "id": "0b354337-df18-4706-b2f8-ed360a39dc3a",
+      "name": "Update record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblcZpgCCmfNDdkO8",
+          "mode": "list",
+          "cachedResultName": "Payments",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tblcZpgCCmfNDdkO8"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "payment_id": "==pay_{{ $('Create a record - Assignment').item.json.fields['Assignment ID'] }}_{{ Date.now() }}",
+            "reviewer_id": "=={{ $('Search records - Search Reviewer').first().json['Reviewer ID'] }}",
+            "total_amount": "={{ $('Search records - Get Book Info').first().json.Price }}",
+            "payment_status": "Pending"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "payment_id",
+              "displayName": "payment_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "reviewer_id",
+              "displayName": "reviewer_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "type_payment",
+              "displayName": "type_payment",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Send Refund",
+              "displayName": "Send Refund",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Refund Sent",
+              "displayName": "Refund Sent",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "total_amount",
+              "displayName": "total_amount",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "payment_status",
+              "displayName": "payment_status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Pending",
+                  "value": "Pending"
+                },
+                {
+                  "name": "Done",
+                  "value": "Done"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "paid_at",
+              "displayName": "paid_at",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "transaction_id",
+              "displayName": "transaction_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Created Time",
+              "displayName": "Created Time",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        3088,
+        80
+      ],
+      "id": "99deb5b7-21d1-4687-b884-87ee968604f8",
+      "name": "Create a record1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook - Actions Airtable": {
+      "main": [
+        [
+          {
+            "node": "Router - Action Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Router - Action Type": {
+      "main": [
+        [
+          {
+            "node": "Reviewer Start",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [],
+        [],
+        [
+          {
+            "node": "Get a record - Book Infos - 2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Extract Callback Data",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get a record - Get Assignments",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Parse Screenshot",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Parse Screenshot",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Assignment - Human Verified",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a record - Book Infos - 2": {
+      "main": [
+        [
+          {
+            "node": "Switch - Languages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Languages": {
+      "main": [
+        [
+          {
+            "node": "Search records - Get Italian Reviewers",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Search records - Get Italian Reviewers1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message - Italian": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records - Get Italian Reviewers": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items - Notify Reviewers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items - Notify Reviewers": {
+      "main": [
+        [
+          {
+            "node": "Update record - Reviewers Notified",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message - Italian",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Callback": {
+      "main": [
+        [
+          {
+            "node": "Search records - Search Reviewer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records - Get Book Info": {
+      "main": [
+        [
+          {
+            "node": "Search records - Count Existing Assignments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records - Search Reviewer": {
+      "main": [
+        [
+          {
+            "node": "Search records - Get Book Info",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records - Count Existing Assignments": {
+      "main": [
+        [
+          {
+            "node": "Check Quota",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Quota": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Search records - Get Reviews",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message - Decline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record - Assignment": {
+      "main": [
+        [
+          {
+            "node": "Update record - Mark Assigned",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records - Get Reviews": {
+      "main": [
+        [
+          {
+            "node": "Create a record - Assignment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update record - Mark Assigned": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a record - Get Assignments": {
+      "main": [
+        [
+          {
+            "node": "Search records - Get Reviewer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records - Get Reviewer": {
+      "main": [
+        [
+          {
+            "node": "Search records - Get Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records - Get Review": {
+      "main": [
+        [
+          {
+            "node": "Search records - Get Book",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records - Get Book": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Screenshot": {
+      "main": [
+        [
+          {
+            "node": "Search records - Search Reviewer1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records - Search Reviewer1": {
+      "main": [
+        [
+          {
+            "node": "Search records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records": {
+      "main": [
+        [
+          {
+            "node": "Get File Path",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get File Path": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file": {
+      "main": [
+        [
+          {
+            "node": "Update record - Proof of Screenshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records - Get Italian Reviewers1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items - Notify Reviewers1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items - Notify Reviewers1": {
+      "main": [
+        [
+          {
+            "node": "Update record - Reviewers Notified1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message - English",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit a text message": {
+      "main": [
+        [
+          {
+            "node": "Parse Callback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger - Admin": {
+      "main": [
+        [
+          {
+            "node": "Router - Action Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Callback Data": {
+      "main": [
+        [
+          {
+            "node": "Edit a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message - English": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message - Download the Free Book1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message - Download the Paid Book",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message - Download the Free Book1": {
+      "main": [
+        [
+          {
+            "node": "Update record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update record1": {
+      "main": [
+        [
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items - Notify Reviewers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items - Notify Reviewers1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message - Download the Paid Book": {
+      "main": [
+        [
+          {
+            "node": "Update record1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Assignment - Human Verified": {
+      "main": [
+        [
+          {
+            "node": "Get Reviewer - Human Verified",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Reviewer - Human Verified": {
+      "main": [
+        [
+          {
+            "node": "If - Batch Complete",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If - Batch Complete": {
+      "main": [
+        [
+          {
+            "node": "Create Payment - Batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Payment - Batch": {
+      "main": [
+        [
+          {
+            "node": "Get Assignments - To Pay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Assignments - To Pay": {
+      "main": [
+        [
+          {
+            "node": "Loop - Update Assignments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop - Update Assignments": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Update Assignment - Payment Sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Assignment - Payment Sent": {
+      "main": [
+        [
+          {
+            "node": "Loop - Update Assignments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update record": {
+      "main": [
+        [
+          {
+            "node": "Create a record1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9d1e7864fab805e1fa73ca797b886a2b0d27ed194bd99f3af418abe953815c21"
+  }
+}

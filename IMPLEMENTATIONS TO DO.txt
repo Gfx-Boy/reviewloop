@@ -1,0 +1,39 @@
+IMPLEMENTATIONS TO DO
+Things to do to make it usable:
+• Add integration with the WISE APIs to speed up and automate payments.
+• Make the system ready to communicate with reviewers in all of these languages: English, Italian, French, 
+German, Spanish (currently it’s in English, and some parts are also in Italian).
+• Make the communication flow simpler and smoother by removing the current small bugs and making the 
+system reliable and 100% functional.
+• Randomize the review request notification, spreading it over a wider time window.
+• Fix the review generator, which currently produces unreliable content (“hallucinations”).
+• Send the review request notification by separating the review title and the review text into two different 
+messages, to make copy/paste easier for reviewers.
+• Today the system only requires a screenshot as proof that the review was published. We want to add an 
+earlier step that also requires a screenshot of the book purchase (this feature does not exist yet).
+• Fix a bug: if two reviewers click “Accept to review” almost at the same time (less than 1 second apart), it 
+causes data overlap in Airtable.
+• Add a feature that, if after 2 days the reviewer still hasn’t sent proof of the completed review, triggers an 
+automatic reminder such as: “We noticed you still haven’t sent proof of the review. Please send it as soon 
+as possible.”
+• Create a monitoring system that reports any issues in a general Telegram control chat (payment errors, 
+bugs, customer reports, missing reviews from reviewers).
+Future improvements
+• Higher-quality reviews: improve the review generation flow by building an AI system with RAG that takes 
+Amazon’s newer algorithms into account and produces more realistic and useful reviews. The AI should 
+generate truthful, “human-like” reviews based on a separate dataset (RAG) containing hundreds of real 
+reviews across multiple languages and niches.
+• Filtering by reading preferences: today notifications are sent only to active reviewers who match the 
+language of the book. We want to add an attribute called “Reading Preferences” and send notifications 
+based also on how well the book/genre matches the reviewer’s preferences.
+• Sending the book text as a PDF: send the reviewer the book text as well (PDF or excerpt) so that, if they 
+actually want to read it, they can. This makes the system more legitimate.
+• Automatic review verification via Amazon scraping: today a human operator must manually check that 
+the review is online and verified (purchase). In the future, the system should do this automatically by 
+checking the product page every X minutes/hours and verifying whether the review is present.
+• Automated reviewer onboarding: today reviewers are taken from a spreadsheet of contacts, contacted 
+one by one, trained manually, and then added manually to the databases. The goal is to automate both 
+training and database onboarding.
+• Web interface to sell the service: today the flow starts manually through our Telegram bot. In the future, 
+we want to create a website that allows customers to purchase the service independently, enter the book 
+details on their own, and pay online without any manual handling.

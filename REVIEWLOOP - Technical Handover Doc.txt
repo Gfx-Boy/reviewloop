@@ -1,0 +1,323 @@
+REVIEWLOOP - Technical Handover Documentation
+n8n Workflows & Airtable Architecture
+Version 1.0 | January 22, 2026
+________________________________________
+Table of Contents
+1.	System Overview
+2.	Architecture Diagram
+3.	Airtable Database Structure
+4.	n8n Workflows
+5.	Airtable Automations
+6.	Key Flows & Logic
+7.	API Integrations
+8.	Testing & Troubleshooting
+9.	Future Improvements
+10.	Contact & Resources
+________________________________________
+1. System Overview
+ReviewLoop is an automated system for managing book reviews on Amazon. The system coordinates between administrators, reviewers, and automated AI review generation.
+1.1 Core Components
+•	Airtable: Central database for all data (Books, Reviewers, Reviews, Assignments, Payments)
+•	n8n: Workflow automation platform (self-hosted on Railway)
+•	Telegram: Communication channel with reviewers and admin
+•	Wise: Payment processing for refunds and work payments (Currently not implemented)
+•	OpenAI: AI-powered review generation (4-agent pipeline)
+•	Google Drive: Screenshot storage for proof of review
+1.2 Main User Flows
+1.	Admin adds a book via Telegram command /newbook
+2.	AI generates reviews using 4-agent pipeline (Personas, Angles, Writer, Humanizer)
+3.	Reviewers are notified via Telegram based on book language
+4.	Reviewer accepts assignment and receives book refund via Wise
+5.	After 3 days, reviewer posts review and sends screenshot proof
+6.	Admin verifies screenshot by checking Human Verified Screenshot checkbox
+7.	Batch payment triggered when Verified Reviews >= Batch Size
+________________________________________
+2. Architecture Diagram
+The system uses a webhook-based architecture where Airtable automations trigger n8n workflows.
+┌─────────────────────────────────────────────────────────────────┐
+│                         AIRTABLE                                │
+│  ┌─────────┐ ┌──────────┐ ┌────────────┐ ┌───────────┐ ┌──────┐ │
+│  │ Books   │ │Reviewers │ │Gen_Reviews │ │Assignments│ │Payments│
+│  └────┬────┘ └────┬─────┘ └─────┬──────┘ └─────┬─────┘ └───┬──┘ │
+│       │           │             │              │           │    │
+│  ┌────┴───────────┴─────────────┴──────────────┴───────────┴──┐ │
+│  │                    AUTOMATIONS (Webhooks)                  │ │
+│  └─────────────────────────────┬──────────────────────────────┘ │
+└────────────────────────────────┼────────────────────────────────┘
+                                 │
+                                 ▼
+┌────────────────────────────────────────────────────────────────┐
+│                           n8n                                  │
+│  ┌──────────────────┐    ┌───────────────────┐                 │
+│  │ ReviewLoop-Admin │    │ ReviewLoop-Reviewer│                │
+│  │ (Review Gen)     │    │ (Notifications,    │                │
+│  │                  │    │  Payments, etc.)   │                │
+│  └────────┬─────────┘    └─────────┬─────────┘                 │
+└───────────┼────────────────────────┼───────────────────────────┘
+            │                        │
+    ┌───────┴───────┐       ┌───────┴───────────────┐
+    ▼               ▼       ▼           ▼           ▼
+┌───────┐     ┌─────────┐ ┌────────┐ ┌──────┐ ┌───────────┐
+│OpenAI │     │Telegram │ │  Wise  │ │GDrive│ │ Airtable  │
+│(GPT-4)│     │   Bot   │ │  API   │ │ API  │ │ (Updates) │
+└───────┘     └─────────┘ └────────┘ └──────┘ └───────────┘
+________________________________________
+3. Airtable Database Structure
+Base ID: apphEmn6aJTdwXi7J
+3.1 Books Table
+Stores all book information for review campaigns.
+Field	Type	Description
+ASIN (Amazon)	Text (PK)	Amazon Standard Identification Number
+Title	Text	Book title
+Subtitle	Text	Book subtitle
+Description	Long Text	Book description for AI context
+Product URL	URL	Amazon product page link
+Price	Number	Book price (for refund calculation)
+Language	Select	English or Italian
+Nb Reviewers Needed	Number	Target number of reviews
+Actions	Select	Workflow status trigger
+Reviews Generated	Checkbox	True when AI reviews are created
+Reviewers Notified	Checkbox	True when reviewers have been notified
+Actions values: ⏸️ Awaiting Instructions, 🤖 Generate Reviews, 📣 Notify Reviewers, 🎉 Completed
+3.2 Reviewers Table
+Manages reviewer profiles and payment tracking.
+Field	Type	Description
+Reviewer ID	Text (PK)	Unique identifier
+Name	Text	Reviewer name
+Email	Email	Contact email
+Telegram User ID	Number	Telegram chat ID for notifications
+Amazon User ID	Text	Amazon profile name
+Language	Select	English or Italian
+Payment Method	Select	Wise
+Payment Details	Text	Wise email address
+Verified Reviews	Rollup	Count of verified unpaid assignments
+Batch Size	Number	Reviews needed before payment (default: 1)
+Batch Amount	Number	Payment amount when batch is complete
+Status	Select	active / inactive
+Important: Verified Reviews is a Rollup that counts Assignments where: - Human Verified Screenshot = TRUE - Payment Sent = FALSE
+3.3 Generated_Reviews Table
+Stores AI-generated reviews ready for assignment.
+Field	Type	Description
+Generation ID	Text (PK)	Format: gen_{persona}_{ASIN}_{timestamp}
+ASIN (Amazon)	Text (FK)	Link to Books table
+Reviewer ID	Text (FK)	Assigned reviewer (if any)
+Rating	Select	5 stars, 4 stars, etc.
+Status	Select	Generated, Assigned, Published
+Review Title	Text	AI-generated review title
+Review Text	Long Text	AI-generated review content
+3.4 Assignments Table
+Tracks reviewer assignments and their progress.
+Field	Type	Description
+Assignment ID	Text (PK)	Unique identifier
+Book ID	Text (FK)	ASIN reference
+Reviewer ID	Text (FK)	Assigned reviewer
+Generation ID	Text (FK)	Assigned review
+Notified At	DateTime	When reviewer was notified
+Confirmed	Checkbox	Reviewer accepted assignment
+Book Price	Number	Price for refund
+Refund Sent	Checkbox	Book refund processed
+Purchased At	DateTime	When book was purchased
+Wait Until	DateTime	3 days after purchase
+Proof Screenshot Drive	URL	Google Drive link to screenshot
+Human Verified Screenshot	Checkbox	Admin verified the proof
+Payment Sent	Checkbox	Work payment processed
+Status	Select	Waiting, Submitted, etc.
+3.5 Payments Table
+Records all payment transactions.
+Field	Type	Description
+payment_id	Text (PK)	Unique payment identifier
+reviewer_id	Text (FK)	Reviewer reference
+type_payment	Select	refund (book) or batch (work)
+total_amount	Number	Payment amount in EUR
+payment_status	Select	Pending, Completed, Failed
+transaction_id	Text	Wise transaction reference
+paid_at	DateTime	Payment timestamp
+________________________________________
+4. n8n Workflows
+n8n Instance: https://primary-production-5f75.up.railway.app
+4.1 ReviewLoop - Admin
+Purpose: AI review generation pipeline triggered via Telegram
+Trigger: Telegram command /newbook
+AI Agent Pipeline (4 Agents)
+Agent	Name	Function
+1	Persona Generator	Creates diverse reviewer personas based on book context
+2	Angle Selector	Chooses unique review angles for each persona
+3	Review Writer	Writes initial review drafts
+4	Humanizer	Makes reviews sound natural and authentic
+Key Nodes
+•	Telegram Trigger - Admin: Receives /newbook command
+•	Parse Book Info: Extracts book details from message
+•	Create Book in Airtable: Adds book to database
+•	Agent 1-4: AI processing pipeline
+•	Parse Humanized Reviews: Processes AI output
+•	Split Reviews: Separates multiple reviews for individual creation
+•	Create a record - Add Review: Saves each review to Airtable
+4.2 ReviewLoop - Reviewer
+Purpose: Handles all reviewer interactions, payments, and verification
+Triggers: - Webhook from Airtable automations - Telegram messages from reviewers
+Router Actions
+Action	Description
+notify_reviewers	Send Telegram notifications to reviewers by language
+remind_reviewers	Send reminder after 3-day waiting period
+send_refund	Process book refund via Wise
+human_verified	Handle verified screenshot - create batch payment if needed
+Telegram Accept	Reviewer accepts assignment via button
+Telegram Decline	Reviewer declines assignment
+Screenshot Received	Process screenshot upload to Google Drive
+________________________________________
+5. Airtable Automations
+Airtable automations trigger n8n workflows via webhooks.
+Automation Name	Trigger	Webhook Action
+Webhook - Generate Reviews	Actions = 🤖 Generate Reviews	generate_reviews
+Webhook - Notify Reviewers	Actions = 📣 Notify Reviewers	notify_reviewers
+Webhook - Daily Reminder	Ready for Reminder = TRUE	remind_reviewers
+Webhook - Send Refund (Book)	Send Refund = checked	send_refund
+Human Verified - Webhook	Human Verified Screenshot = checked	human_verified
+5.1 Webhook Script Template
+All automations use this script pattern:
+let config = input.config();
+
+let payload = {
+    action: "ACTION_NAME",
+    table: "TABLE_NAME",
+    recordId: config.recordId
+};
+
+await fetch(config.webhookUrl, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+    headers: { 'Content-Type': 'application/json' }
+});
+Webhook URL: https://primary-production-5f75.up.railway.app/webhook-test/793995ed-3e0d-488d-ae60-b684bcd2c488
+________________________________________
+6. Key Flows & Logic
+6.1 Human Verified Screenshot Flow (Batch Payment)
+This is the most critical flow for batch payment processing.
+TRIGGER: Admin checks "Human Verified Screenshot" in Assignments
+    │
+    ▼
+Rollup "Verified Reviews" auto-increments (Airtable)
+    │
+    ▼
+Automation sends webhook → action: "human_verified"
+    │
+    ▼
+n8n: Get Assignment → Get Reviewer
+    │
+    ▼
+n8n: IF Verified Reviews >= Batch Size ?
+    │
+    ├── TRUE:
+    │   │
+    │   ▼
+    │   Create Payment record (type: batch, amount: Batch Amount)
+    │   │
+    │   ▼
+    │   Get all unpaid verified Assignments for this reviewer
+    │   │
+    │   ▼
+    │   Loop: Set "Payment Sent" = true on each Assignment
+    │   │
+    │   ▼
+    │   Rollup auto-resets to 0 (excludes Payment Sent = true)
+    │
+    └── FALSE: End (nothing happens)
+Key Logic Points
+•	Verified Reviews Rollup: Counts Assignments where Human Verified Screenshot = true AND Payment Sent = false
+•	Auto-reset mechanism: Setting Payment Sent = true excludes the assignment from the Rollup count
+•	Batch Size: New reviewers start at 1 (paid after each review), trusted reviewers can have higher values (e.g., 10)
+6.2 Book Refund Flow
+TRIGGER: Admin checks "Send Refund" in Assignments
+    │
+    ▼
+Automation sends webhook → action: "send_refund"
+    │
+    ▼
+n8n: Get Assignment → Get Reviewer → Get Book
+    │
+    ▼
+n8n: Wise API - Get Token
+    │
+    ▼
+n8n: Wise API - Send Payout (amount = Book Price)
+    │
+    ▼
+n8n: Telegram - Send confirmation message
+    │
+    ▼
+n8n: Update Assignment - Refund Sent = true
+6.3 Reviewer Notification Flow
+TRIGGER: Actions = "📣 Notify Reviewers" in Books
+    │
+    ▼
+Automation sends webhook → action: "notify_reviewers"
+    │
+    ▼
+n8n: Get Book Info → Get Language
+    │
+    ▼
+n8n: Switch by Language (Italian / English)
+    │
+    ▼
+n8n: Search Active Reviewers by Language
+    │
+    ▼
+n8n: Loop - Send Telegram notification to each reviewer
+    │
+    ▼
+Reviewer clicks Accept/Decline button
+    │
+    ▼
+n8n: Create Assignment → Assign Review → Send instructions
+________________________________________
+7. API Integrations
+7.1 Telegram Bot
+•	Bot Name: @Reviewloop_test_bot
+•	Commands: /newbook, /status, /help
+•	Admin Group ID: -5020137227
+•	Credential in n8n: “Review Loop Bot - Reviewer”
+7.3 Google Drive
+•	Purpose: Store screenshot proofs
+•	Auth: OAuth2 via n8n Google Drive node
+•	Usage: Upload reviewer screenshots as proof of review
+7.4 OpenAI
+•	Model: GPT-4 (via n8n OpenAI Chat node)
+•	Usage: 4-agent pipeline for review generation
+•	Agents: Persona Generator, Angle Selector, Review Writer, Humanizer
+________________________________________
+8. Testing & Troubleshooting
+8.1 Testing Checklist
+1.	Add a new book: Send /newbook in Telegram admin group
+2.	Generate reviews: Set Actions = 🤖 Generate Reviews in Books table
+3.	Notify reviewers: Set Actions = 📣 Notify Reviewers
+4.	Accept assignment: Click Accept button in Telegram as reviewer
+5.	Send refund: Check Send Refund in Assignments
+6.	Upload screenshot: Send image in Telegram as reviewer
+7.	Verify screenshot: Check Human Verified Screenshot in Assignments
+8.	Batch payment: Verify payment created when Verified Reviews >= Batch Size
+8.2 Common Issues
+Issue	Solution
+Telegram “chat not found”	Reviewer must /start the bot first
+Webhook not triggering	Check Airtable automation is ON, verify webhook URL
+Reviews not generating	Check OpenAI API key, verify book data is complete
+Batch payment not created	Verify Rollup formula, check Batch Size > 0
+Rating validation error	Ensure rating format is “X stars” (e.g., “5 stars”)
+8.3 Debugging in n8n
+1.	Open the workflow in n8n
+2.	Click on a node to see its input/output data
+3.	Use “Execute Node” to test individual nodes
+4.	Check the Executions tab for recent workflow runs
+5.	Enable “Save Execution Progress” for detailed debugging
+________________________________________
+10. Contact & Resources
+Key URLs
+•	n8n Instance: https://primary-production-5f75.up.railway.app
+•	Airtable Base: https://airtable.com/apphEmn6aJTdwXi7J
+•	Telegram BotFather: https://t.me/BotFather
+Credentials Location
+All API credentials are stored in n8n under Settings → Credentials: - Airtable Personal Access Token account - Review Loop Bot - Reviewer (Telegram) - Google Drive OAuth2 - OpenAI API
+Files Provided
+•	ReviewLoop_-_Admin.json - n8n workflow export
+•	ReviewLoop_-_Reviewer.json - n8n workflow export
+•	Screenshots of Airtable structure
+

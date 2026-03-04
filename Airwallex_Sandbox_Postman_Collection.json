@@ -1,0 +1,1047 @@
+{
+  "info": {
+    "name": "Airwallex Sandbox - Payouts & Transfers",
+    "description": "Complete Airwallex Sandbox collection for testing payouts, transfers, fees, beneficiaries, and FX quotes.\n\n**Setup:**\n1. Run '1. Login / Get Token' first — it auto-saves the bearer token.\n2. All subsequent requests use the token automatically.\n\n**Sandbox Base URL:** https://api-demo.airwallex.com",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://api-demo.airwallex.com",
+      "type": "string"
+    },
+    {
+      "key": "client_id",
+      "value": "8fs4TmOMQUy_PbvONUKXbg",
+      "type": "string"
+    },
+    {
+      "key": "api_key",
+      "value": "96d45bb3c678301484047137220a0c710d88badd06e8ec6daf882313f96fa09a9bfead24fd213770b55a50ecd46bf8e7",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "beneficiary_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "quote_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "transfer_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "account_id",
+      "value": "acct_yYlobqlwOdi4vLdglu7prg",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "🔐 Authentication",
+      "item": [
+        {
+          "name": "1. Login / Get Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('access_token', jsonData.token);",
+                  "    console.log('✅ Token saved! Expires at: ' + jsonData.expires_at);",
+                  "} else {",
+                  "    console.log('❌ Login failed: ' + pm.response.text());",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-client-id", "value": "{{client_id}}" },
+              { "key": "x-api-key", "value": "{{api_key}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/authentication/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "authentication", "login"]
+            },
+            "description": "**Run this FIRST.** Authenticates with Client ID + API Key and auto-saves the bearer token for all other requests.\n\nToken is valid for ~30 minutes."
+          }
+        }
+      ]
+    },
+    {
+      "name": "📋 Account & Balances",
+      "item": [
+        {
+          "name": "Get Account Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/accounts/{{account_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "accounts", "{{account_id}}"]
+            },
+            "description": "Get your Airwallex account details."
+          }
+        },
+        {
+          "name": "Get All Balances",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/balances/current",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "balances", "current"]
+            },
+            "description": "Get current balances across all currencies. Check available_amount to see what you can send."
+          }
+        },
+        {
+          "name": "Get Balance History",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/balances/history?currency=EUR&page_num=0&page_size=20",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "balances", "history"],
+              "query": [
+                { "key": "currency", "value": "EUR" },
+                { "key": "page_num", "value": "0" },
+                { "key": "page_size", "value": "20" }
+              ]
+            },
+            "description": "Get transaction history for EUR balance."
+          }
+        }
+      ]
+    },
+    {
+      "name": "👤 Beneficiaries",
+      "item": [
+        {
+          "name": "Create Beneficiary (EUR SEPA - Germany)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('beneficiary_id', jsonData.id);",
+                  "    console.log('✅ Beneficiary created: ' + jsonData.id);",
+                  "} else {",
+                  "    console.log('❌ Failed: ' + pm.response.text());",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"beneficiary\": {\n    \"bank_details\": {\n      \"account_currency\": \"EUR\",\n      \"account_name\": \"DE EUR LOCAL\",\n      \"account_routing_type1\": \"iban\",\n      \"account_routing_value1\": \"DE04370502990081288281\",\n      \"bank_country_code\": \"DE\"\n    },\n    \"entity_type\": \"PERSONAL\",\n    \"first_name\": \"Test\",\n    \"last_name\": \"Reviewer\",\n    \"address\": {\n      \"street_address\": \"15 William Street\",\n      \"city\": \"Shenzhen\",\n      \"state\": \"Guangdong\",\n      \"postcode\": \"518001\",\n      \"country_code\": \"CN\"\n    }\n  },\n  \"nickname\": \"Test Reviewer EUR\",\n  \"payout_method\": \"LOCAL\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/beneficiaries/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "beneficiaries", "create"]
+            },
+            "description": "Create a EUR SEPA beneficiary in Germany. Uses the IBAN from your recipient details.\n\nAuto-saves `beneficiary_id` for use in transfers."
+          }
+        },
+        {
+          "name": "Create Beneficiary (Email - Simple)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('beneficiary_id', jsonData.id);",
+                  "    console.log('✅ Beneficiary created: ' + jsonData.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"beneficiary\": {\n    \"bank_details\": {\n      \"account_currency\": \"EUR\",\n      \"account_name\": \"John Doe\",\n      \"account_routing_type1\": \"iban\",\n      \"account_routing_value1\": \"DE89370400440532013000\",\n      \"bank_country_code\": \"DE\"\n    },\n    \"entity_type\": \"PERSONAL\",\n    \"first_name\": \"John\",\n    \"last_name\": \"Doe\",\n    \"address\": {\n      \"street_address\": \"123 Test Street\",\n      \"city\": \"Berlin\",\n      \"state\": \"Berlin\",\n      \"postcode\": \"10115\",\n      \"country_code\": \"DE\"\n    }\n  },\n  \"nickname\": \"John Doe Reviewer\",\n  \"payout_method\": \"LOCAL\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/beneficiaries/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "beneficiaries", "create"]
+            },
+            "description": "Create a simple test beneficiary with a standard German IBAN."
+          }
+        },
+        {
+          "name": "List Beneficiaries",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/beneficiaries?page_num=0&page_size=20",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "beneficiaries"],
+              "query": [
+                { "key": "page_num", "value": "0" },
+                { "key": "page_size", "value": "20" }
+              ]
+            },
+            "description": "List all saved beneficiaries."
+          }
+        },
+        {
+          "name": "Get Beneficiary by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/beneficiaries/{{beneficiary_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "beneficiaries", "{{beneficiary_id}}"]
+            },
+            "description": "Get details of a specific beneficiary."
+          }
+        },
+        {
+          "name": "Validate Beneficiary",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"beneficiary\": {\n    \"bank_details\": {\n      \"account_currency\": \"EUR\",\n      \"account_name\": \"DE EUR LOCAL\",\n      \"account_routing_type1\": \"iban\",\n      \"account_routing_value1\": \"DE04370502990081288281\",\n      \"bank_country_code\": \"DE\"\n    },\n    \"entity_type\": \"PERSONAL\",\n    \"first_name\": \"Test\",\n    \"last_name\": \"Reviewer\",\n    \"address\": {\n      \"street_address\": \"15 William Street\",\n      \"city\": \"Shenzhen\",\n      \"state\": \"Guangdong\",\n      \"postcode\": \"518001\",\n      \"country_code\": \"CN\"\n    }\n  },\n  \"payout_method\": \"LOCAL\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/beneficiaries/validate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "beneficiaries", "validate"]
+            },
+            "description": "Validate beneficiary details WITHOUT creating. Good for checking if bank details are correct before saving."
+          }
+        },
+        {
+          "name": "Delete Beneficiary",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/beneficiaries/{{beneficiary_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "beneficiaries", "{{beneficiary_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "💱 FX Quotes & Rates",
+      "item": [
+        {
+          "name": "Create FX Quote (EUR → EUR, no conversion)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('quote_id', jsonData.id);",
+                  "    console.log('✅ Quote created: ' + jsonData.id);",
+                  "    console.log('Rate: ' + jsonData.client_rate);",
+                  "    console.log('Fee: ' + JSON.stringify(jsonData.fee));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"source_currency\": \"EUR\",\n  \"target_currency\": \"EUR\",\n  \"source_amount\": 15.00,\n  \"validity\": \"HOUR_1\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/fx/quotes/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "fx", "quotes", "create"]
+            },
+            "description": "Create a same-currency quote (EUR to EUR). Shows fees without FX conversion.\n\nCheck the `fee` object in the response for transfer fees."
+          }
+        },
+        {
+          "name": "Create FX Quote (USD → EUR)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('quote_id', jsonData.id);",
+                  "    console.log('✅ Quote: ' + jsonData.id);",
+                  "    console.log('Rate: ' + jsonData.client_rate);",
+                  "    console.log('Source amount: ' + jsonData.source_amount + ' ' + jsonData.source_currency);",
+                  "    console.log('Target amount: ' + jsonData.target_amount + ' ' + jsonData.target_currency);",
+                  "    console.log('Fee: ' + JSON.stringify(jsonData.fee));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"source_currency\": \"USD\",\n  \"target_currency\": \"EUR\",\n  \"source_amount\": 20.00,\n  \"validity\": \"HOUR_1\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/fx/quotes/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "fx", "quotes", "create"]
+            },
+            "description": "Create a cross-currency quote (USD→EUR). Shows FX rate + fees.\n\nUse `source_amount` to fix the sending amount, or `target_amount` to fix the receiving amount."
+          }
+        },
+        {
+          "name": "Create FX Quote (GBP → EUR)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('quote_id', jsonData.id);",
+                  "    console.log('✅ Quote: ' + jsonData.id + ' | Rate: ' + jsonData.client_rate);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"source_currency\": \"GBP\",\n  \"target_currency\": \"EUR\",\n  \"target_amount\": 10.00,\n  \"validity\": \"HOUR_1\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/fx/quotes/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "fx", "quotes", "create"]
+            },
+            "description": "Quote with fixed target amount (receiver gets exactly 10 EUR)."
+          }
+        },
+        {
+          "name": "Get Quote by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/fx/quotes/{{quote_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "fx", "quotes", "{{quote_id}}"]
+            },
+            "description": "Check quote status, rate, and expiry."
+          }
+        },
+        {
+          "name": "Get FX Rates (Market)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/fx/rates?source_currency=USD&target_currency=EUR",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "fx", "rates"],
+              "query": [
+                { "key": "source_currency", "value": "USD" },
+                { "key": "target_currency", "value": "EUR" }
+              ]
+            },
+            "description": "Get current indicative FX rates without creating a quote."
+          }
+        }
+      ]
+    },
+    {
+      "name": "💸 Transfers (Payouts)",
+      "item": [
+        {
+          "name": "Create Transfer (EUR → EUR SEPA)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('transfer_id', jsonData.id);",
+                  "    console.log('✅ Transfer created: ' + jsonData.id);",
+                  "    console.log('Status: ' + jsonData.status);",
+                  "    console.log('Amount: ' + jsonData.transfer_amount + ' ' + jsonData.transfer_currency);",
+                  "    console.log('Fee: ' + JSON.stringify(jsonData.fee));",
+                  "} else {",
+                  "    console.log('❌ Transfer failed: ' + pm.response.text());",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Generate unique reference",
+                  "pm.collectionVariables.set('transfer_ref', 'rl_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"beneficiary_id\": \"{{beneficiary_id}}\",\n  \"quote_id\": \"{{quote_id}}\",\n  \"transfer_amount\": 9.99,\n  \"transfer_currency\": \"EUR\",\n  \"source_currency\": \"EUR\",\n  \"transfer_method\": \"LOCAL\",\n  \"reason\": \"service_payment\",\n  \"reference\": \"ReviewLoop Refund Test\",\n  \"request_id\": \"{{transfer_ref}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/transfers/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "transfers", "create"]
+            },
+            "description": "Create a EUR→EUR payout via SEPA.\n\n**Flow:** Login → Create Beneficiary → Create Quote → Create Transfer\n\n`unique_request_id` prevents duplicates. `reason` must be a valid payment reason code."
+          }
+        },
+        {
+          "name": "Create Transfer (No Quote - Direct)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('transfer_id', jsonData.id);",
+                  "    console.log('✅ Transfer: ' + jsonData.id + ' | Status: ' + jsonData.status);",
+                  "    console.log('Fee: ' + JSON.stringify(jsonData.fee));",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('transfer_ref', 'rl_direct_' + Date.now());"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"beneficiary_id\": \"{{beneficiary_id}}\",\n  \"transfer_amount\": 5.00,\n  \"transfer_currency\": \"EUR\",\n  \"source_currency\": \"EUR\",\n  \"transfer_method\": \"LOCAL\",\n  \"reason\": \"service_payment\",\n  \"reference\": \"ReviewLoop Direct Test\",\n  \"request_id\": \"{{transfer_ref}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/transfers/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "transfers", "create"]
+            },
+            "description": "Create a transfer WITHOUT a pre-created quote. Airwallex auto-generates a quote at market rate.\n\nSimpler flow but less control over the rate."
+          }
+        },
+        {
+          "name": "Create Transfer (Small Amount - Fee Test)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('transfer_id', jsonData.id);",
+                  "    console.log('✅ Transfer: ' + jsonData.id);",
+                  "    console.log('Transfer amount: ' + jsonData.transfer_amount);",
+                  "    console.log('Fee: ' + JSON.stringify(jsonData.fee));",
+                  "    console.log('Total debit: ' + JSON.stringify(jsonData.source_amount));",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('transfer_ref', 'rl_fee_test_' + Date.now());"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"beneficiary_id\": \"{{beneficiary_id}}\",\n  \"transfer_amount\": 1.00,\n  \"transfer_currency\": \"EUR\",\n  \"source_currency\": \"EUR\",\n  \"transfer_method\": \"LOCAL\",\n  \"reason\": \"service_payment\",\n  \"reference\": \"Fee test 1 EUR\",\n  \"request_id\": \"{{transfer_ref}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/transfers/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "transfers", "create"]
+            },
+            "description": "Test with a small €1 transfer to see exactly what fees Airwallex charges.\n\nCompare `transfer_amount` vs `fee` vs total debit from balance."
+          }
+        },
+        {
+          "name": "Get Transfer by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/transfers/{{transfer_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "transfers", "{{transfer_id}}"]
+            },
+            "description": "Check transfer status, fees, and settlement details.\n\n**Statuses:** CREATED → SUBMITTED → APPROVED → IN_PROGRESS → COMPLETED (or FAILED/REJECTED)"
+          }
+        },
+        {
+          "name": "List All Transfers",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/transfers?page_num=0&page_size=20",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "transfers"],
+              "query": [
+                { "key": "page_num", "value": "0" },
+                { "key": "page_size", "value": "20" }
+              ]
+            },
+            "description": "List all transfers with pagination."
+          }
+        },
+        {
+          "name": "List Transfers (Filter by Status)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/transfers?status=COMPLETED&page_num=0&page_size=20",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "transfers"],
+              "query": [
+                { "key": "status", "value": "COMPLETED" },
+                { "key": "page_num", "value": "0" },
+                { "key": "page_size", "value": "20" }
+              ]
+            },
+            "description": "Filter transfers by status. Options: CREATED, SUBMITTED, APPROVED, IN_PROGRESS, COMPLETED, FAILED, REJECTED, CANCELLED"
+          }
+        }
+      ]
+    },
+    {
+      "name": "📊 Fee Estimation",
+      "item": [
+        {
+          "name": "Get Payment Fee (EUR SEPA)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transfer_currency\": \"EUR\",\n  \"source_currency\": \"EUR\",\n  \"transfer_amount\": 10.00,\n  \"payout_method\": \"LOCAL\",\n  \"bank_country_code\": \"DE\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/transfers/fees",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "transfers", "fees"]
+            },
+            "description": "Estimate transfer fees BEFORE creating a transfer.\n\nShows the fee amount that will be charged for a EUR SEPA transfer to Germany."
+          }
+        },
+        {
+          "name": "Get Payment Fee (USD to EUR)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transfer_currency\": \"EUR\",\n  \"source_currency\": \"USD\",\n  \"transfer_amount\": 15.00,\n  \"payout_method\": \"LOCAL\",\n  \"bank_country_code\": \"DE\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/transfers/fees",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "transfers", "fees"]
+            },
+            "description": "Estimate cross-currency fees (USD → EUR). Shows both FX margin and transfer fee."
+          }
+        },
+        {
+          "name": "Get Payment Fee (GBP to EUR)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transfer_currency\": \"EUR\",\n  \"source_currency\": \"GBP\",\n  \"transfer_amount\": 12.50,\n  \"payout_method\": \"LOCAL\",\n  \"bank_country_code\": \"DE\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/transfers/fees",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "transfers", "fees"]
+            }
+          }
+        },
+        {
+          "name": "Get Payment Fee (SWIFT)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transfer_currency\": \"EUR\",\n  \"source_currency\": \"EUR\",\n  \"transfer_amount\": 50.00,\n  \"payout_method\": \"SWIFT\",\n  \"bank_country_code\": \"DE\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/transfers/fees",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "transfers", "fees"]
+            },
+            "description": "Compare SWIFT fees vs LOCAL (SEPA) fees for the same corridor."
+          }
+        },
+        {
+          "name": "Get Supported Payout Methods",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/payment/methods?currency=EUR&bank_country_code=DE",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "payment", "methods"],
+              "query": [
+                { "key": "currency", "value": "EUR" },
+                { "key": "bank_country_code", "value": "DE" }
+              ]
+            },
+            "description": "Check which payout methods are available for EUR transfers to Germany (LOCAL/SWIFT/etc.)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "🔧 Payout Network & Requirements",
+      "item": [
+        {
+          "name": "Get Beneficiary Schema (EUR DE)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/beneficiaries/schema?currency=EUR&bank_country_code=DE&entity_type=PERSONAL&payout_method=LOCAL",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "beneficiaries", "schema"],
+              "query": [
+                { "key": "currency", "value": "EUR" },
+                { "key": "bank_country_code", "value": "DE" },
+                { "key": "entity_type", "value": "PERSONAL" },
+                { "key": "payout_method", "value": "LOCAL" }
+              ]
+            },
+            "description": "Get the required fields for creating a EUR beneficiary in Germany via SEPA.\n\nUse this to know exactly what bank details, address, and identity fields are required."
+          }
+        },
+        {
+          "name": "Get Beneficiary Schema (EUR IT)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/beneficiaries/schema?currency=EUR&bank_country_code=IT&entity_type=PERSONAL&payout_method=LOCAL",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "beneficiaries", "schema"],
+              "query": [
+                { "key": "currency", "value": "EUR" },
+                { "key": "bank_country_code", "value": "IT" },
+                { "key": "entity_type", "value": "PERSONAL" },
+                { "key": "payout_method", "value": "LOCAL" }
+              ]
+            },
+            "description": "Beneficiary requirements for Italy (Italian reviewers)."
+          }
+        },
+        {
+          "name": "Get Beneficiary Schema (EUR FR)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/beneficiaries/schema?currency=EUR&bank_country_code=FR&entity_type=PERSONAL&payout_method=LOCAL",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "beneficiaries", "schema"],
+              "query": [
+                { "key": "currency", "value": "EUR" },
+                { "key": "bank_country_code", "value": "FR" },
+                { "key": "entity_type", "value": "PERSONAL" },
+                { "key": "payout_method", "value": "LOCAL" }
+              ]
+            },
+            "description": "Beneficiary requirements for France (French reviewers)."
+          }
+        },
+        {
+          "name": "Get Beneficiary Schema (EUR ES)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/beneficiaries/schema?currency=EUR&bank_country_code=ES&entity_type=PERSONAL&payout_method=LOCAL",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "beneficiaries", "schema"],
+              "query": [
+                { "key": "currency", "value": "EUR" },
+                { "key": "bank_country_code", "value": "ES" },
+                { "key": "entity_type", "value": "PERSONAL" },
+                { "key": "payout_method", "value": "LOCAL" }
+              ]
+            },
+            "description": "Beneficiary requirements for Spain (Spanish reviewers)."
+          }
+        },
+        {
+          "name": "Get Transfer Reasons",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/transfers/payment_reasons?bank_country_code=DE&transfer_currency=EUR",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "transfers", "payment_reasons"],
+              "query": [
+                { "key": "bank_country_code", "value": "DE" },
+                { "key": "transfer_currency", "value": "EUR" }
+              ]
+            },
+            "description": "Get valid payment reason codes for EUR transfers to Germany.\n\nYou need to provide a valid `reason` when creating transfers."
+          }
+        },
+        {
+          "name": "Get Supported Currencies",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/currencies",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "currencies"]
+            },
+            "description": "List all supported currencies."
+          }
+        }
+      ]
+    },
+    {
+      "name": "🔄 Full Payout Flow (Step by Step)",
+      "description": "Run these in order to execute a complete payout:\n\n1. Login\n2. Create Beneficiary\n3. Create Quote\n4. Create Transfer\n5. Check Transfer Status",
+      "item": [
+        {
+          "name": "Step 1 - Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "    pm.collectionVariables.set('access_token', pm.response.json().token);",
+                  "    console.log('Step 1 ✅ Token saved');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-client-id", "value": "{{client_id}}" },
+              { "key": "x-api-key", "value": "{{api_key}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/authentication/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "authentication", "login"]
+            }
+          }
+        },
+        {
+          "name": "Step 2 - Create Beneficiary",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "    pm.collectionVariables.set('beneficiary_id', pm.response.json().id);",
+                  "    console.log('Step 2 ✅ Beneficiary: ' + pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"beneficiary\": {\n    \"bank_details\": {\n      \"account_currency\": \"EUR\",\n      \"account_name\": \"DE EUR LOCAL\",\n      \"account_routing_type1\": \"iban\",\n      \"account_routing_value1\": \"DE04370502990081288281\",\n      \"bank_country_code\": \"DE\"\n    },\n    \"entity_type\": \"PERSONAL\",\n    \"first_name\": \"Test\",\n    \"last_name\": \"Reviewer\",\n    \"address\": {\n      \"street_address\": \"15 William Street\",\n      \"city\": \"Shenzhen\",\n      \"state\": \"Guangdong\",\n      \"postcode\": \"518001\",\n      \"country_code\": \"CN\"\n    }\n  },\n  \"nickname\": \"Test Reviewer EUR\",\n  \"payout_method\": \"LOCAL\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/beneficiaries/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "beneficiaries", "create"]
+            }
+          }
+        },
+        {
+          "name": "Step 3 - Create Quote",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "    pm.collectionVariables.set('quote_id', pm.response.json().id);",
+                  "    console.log('Step 3 ✅ Quote: ' + pm.response.json().id);",
+                  "    console.log('Fee: ' + JSON.stringify(pm.response.json().fee));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"source_currency\": \"EUR\",\n  \"target_currency\": \"EUR\",\n  \"source_amount\": 9.99,\n  \"validity\": \"HOUR_1\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/fx/quotes/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "fx", "quotes", "create"]
+            }
+          }
+        },
+        {
+          "name": "Step 4 - Create Transfer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201 || pm.response.code === 200) {",
+                  "    pm.collectionVariables.set('transfer_id', pm.response.json().id);",
+                  "    console.log('Step 4 ✅ Transfer: ' + pm.response.json().id);",
+                  "    console.log('Status: ' + pm.response.json().status);",
+                  "    console.log('Fee: ' + JSON.stringify(pm.response.json().fee));",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('transfer_ref', 'rl_flow_' + Date.now());"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"beneficiary_id\": \"{{beneficiary_id}}\",\n  \"quote_id\": \"{{quote_id}}\",\n  \"transfer_amount\": 9.99,\n  \"transfer_currency\": \"EUR\",\n  \"source_currency\": \"EUR\",\n  \"transfer_method\": \"LOCAL\",\n  \"reason\": \"service_payment\",\n  \"reference\": \"ReviewLoop Book Refund\",\n  \"request_id\": \"{{transfer_ref}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/transfers/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "transfers", "create"]
+            }
+          }
+        },
+        {
+          "name": "Step 5 - Check Transfer Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/transfers/{{transfer_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "transfers", "{{transfer_id}}"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

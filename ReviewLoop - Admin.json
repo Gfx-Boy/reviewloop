@@ -1,0 +1,1737 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblgqkL7ZYQfaT2bq",
+          "mode": "list",
+          "cachedResultName": "Generated_Reviews",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tblgqkL7ZYQfaT2bq"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Generation ID": "=gen_{{ $json.persona_id }}_{{ $('Get a record - Book Infos - 1').item.json['ASIN (Amazon)'] }}_{{ $now.format('yyyyMMddHHmm') }}",
+            "Rating": "={{ $json.rating }} stars",
+            "Status": "Generated",
+            "Review Title": "={{ $json.title }}",
+            "Review Text": "={{ $json.text }}",
+            "ASIN (Amazon)": "={{ $('Get a record - Book Infos - 1').item.json['ASIN (Amazon)'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Generation ID",
+              "displayName": "Generation ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "ASIN (Amazon)",
+              "displayName": "ASIN (Amazon)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Reviewer ID",
+              "displayName": "Reviewer ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Rating",
+              "displayName": "Rating",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "5 stars",
+                  "value": "5 stars"
+                },
+                {
+                  "name": "4 stars",
+                  "value": "4 stars"
+                },
+                {
+                  "name": "3 stars",
+                  "value": "3 stars"
+                },
+                {
+                  "name": "2 stars",
+                  "value": "2 stars"
+                },
+                {
+                  "name": "1 stars",
+                  "value": "1 stars"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Generated",
+                  "value": "Generated"
+                },
+                {
+                  "name": "Assigned",
+                  "value": "Assigned"
+                },
+                {
+                  "name": "Published",
+                  "value": "Published"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Review Title",
+              "displayName": "Review Title",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Review Text",
+              "displayName": "Review Text",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        2544,
+        336
+      ],
+      "id": "928cfbfb-3d6c-454d-aa11-8c1e63762455",
+      "name": "Create a record - Add Review",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbltb6CSpatIWYMyg",
+          "mode": "list",
+          "cachedResultName": "Books",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tbltb6CSpatIWYMyg"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Reviews Generated": true,
+            "id": "={{ $('Get a record - Book Infos - 1').first().json.id }}",
+            "Actions": "📣 Notify Reviewers"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "ASIN (Amazon)",
+              "displayName": "ASIN (Amazon)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Actions",
+              "displayName": "Actions",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "⏸️ Awaiting Instructions",
+                  "value": "⏸️ Awaiting Instructions"
+                },
+                {
+                  "name": "🤖 Generate Reviews",
+                  "value": "🤖 Generate Reviews"
+                },
+                {
+                  "name": "📣 Notify Reviewers",
+                  "value": "📣 Notify Reviewers"
+                },
+                {
+                  "name": "🎉 Completed",
+                  "value": "🎉 Completed"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Subtitle",
+              "displayName": "Subtitle",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Product URL",
+              "displayName": "Product URL",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Price",
+              "displayName": "Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Language",
+              "displayName": "Language",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Nb Reviewers Needed",
+              "displayName": "Nb Reviewers Needed",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Reviews Generated",
+              "displayName": "Reviews Generated",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Reviewers Notified",
+              "displayName": "Reviewers Notified",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "All Reviews Verified",
+              "displayName": "All Reviews Verified",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "All Payment Sent",
+              "displayName": "All Payment Sent",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        2736,
+        336
+      ],
+      "id": "460a5742-0324-4e28-86e7-9a626deba676",
+      "name": "Update record - Reviews Generated",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "abb89138-e63b-45cd-9669-850e7dd75af6",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -32,
+        -64
+      ],
+      "id": "c8831a21-f83c-49f9-bbae-ab9751ff00be",
+      "name": "Webhook - Actions Airtable",
+      "webhookId": "abb89138-e63b-45cd-9669-850e7dd75af6"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "72404f21-38db-4c6a-8e9a-751a20ab3a3c",
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "confirm_book",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Confirm New Book"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "f449ab93-759a-43ad-9e76-27fd1d1ff9c1",
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "cancel_book",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Cancel Book"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "302d74b5-f351-429c-a424-600e4603170e",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/newbook",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Admin New Book"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "bef9efee-614f-4d01-a431-a522fbd80705",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "Title",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Books Infos Received"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "generate_reviews",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "e5ff8118-eca0-4556-adfe-1e41db281b4b"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Generate Reviews"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -32,
+        176
+      ],
+      "id": "46420d30-9031-4eca-aca8-a2145824ffe1",
+      "name": "Router - Action Type"
+    },
+    {
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbltb6CSpatIWYMyg",
+          "mode": "list",
+          "cachedResultName": "Books",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tbltb6CSpatIWYMyg"
+        },
+        "id": "={{ $json.body.recordId }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        272,
+        336
+      ],
+      "id": "0d3d3cfc-09f1-40a4-9a1d-966052963cf5",
+      "name": "Get a record - Book Infos - 1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.message.from.id }}",
+        "text": "=📚 *Add a New Book*\n\nPlease send the book info in this format (you can copy/paste this message):\n\n━━━━━━━━━━━━━━━━━━━━\n\n📖 *Title*: \n📝 *Subtitle*: \n📄 *Description*: \n🔢 *Reviews needed*: \n🌍 *Language*: \n💰 *Price*: \n🔗 *ASIN*: \n\n━━━━━━━━━━━━━━━━━━━━\n\n",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        272,
+        -48
+      ],
+      "id": "95a7b419-5b8b-48da-a0a4-bd685b3ed515",
+      "name": "Send a text message - Ask books infos",
+      "webhookId": "68de942f-9bdf-41ac-8b2a-defcfc205b05",
+      "credentials": {
+        "telegramApi": {
+          "id": "jjtaaIm38HuRIMdi",
+          "name": "Review Loop Bot - Admin"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const text = $input.first().json.message.text;\n\n// gère \\n et \\r\\n\nconst lines = text.split(/\\r?\\n/);\n\nconst getValue = (prefix) => {\n  const lowerPrefix = prefix.toLowerCase();\n  const line = lines.find(l => l.toLowerCase().includes(lowerPrefix));\n  if (!line) return '';\n\n  const idx = line.toLowerCase().indexOf(lowerPrefix);\n  // On récupère tout ce qui est après \"Title:\" / \"Subtitle:\" etc.\n  return line.substring(idx + prefix.length).trim();\n};\n\nconst title = getValue('Title:');\nconst subtitle = getValue('Subtitle:');\nconst description = getValue('Description:');\nconst reviews = getValue('Reviews needed:');\nconst language = getValue('Language:');\nconst price = getValue('Price:');\nconst asin = getValue('ASIN:');\n\n// Amazon URL based on language/marketplace\nconst getAmazonUrl = (lang, asin) => {\n  const langLower = (lang || '').toLowerCase();\n  if (langLower === 'italian' || langLower === 'italy') {\n    return `https://www.amazon.it/dp/${asin}`;\n  } else if (langLower === 'french' || langLower === 'france') {\n    return `https://www.amazon.fr/dp/${asin}`;\n  } else if (langLower === 'german' || langLower === 'germany') {\n    return `https://www.amazon.de/dp/${asin}`;\n  } else if (langLower === 'spanish' || langLower === 'spain') {\n    return `https://www.amazon.es/dp/${asin}`;\n  } else {\n    return `https://www.amazon.com/dp/${asin}`;\n  }\n};\n\nreturn [{\n  json: {\n    title,\n    subtitle,\n    description,\n    reviews: parseInt(reviews, 10) || 0,\n    language,\n    price,\n    asin,\n    product_url: getAmazonUrl(language, asin),\n    chat_id: $input.first().json.message.chat.id\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        272,
+        128
+      ],
+      "id": "2911110f-7890-4f03-8813-6c67e4812f09",
+      "name": "Parse Book Info"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "=📋 *New Book Summary*\n\n📖 *Title:* {{ $json.title }}\n📝 *Subtitle:* {{ $json.subtitle }}\n📄 *Description:* {{ $json.description }}\n🔢 *Reviews:* {{ $json.reviews }}\n🌍 *Language:* {{ $json.language }}\n💰 *Price:* {{ $json.price }}€\n🔗 *ASIN:* {{ $json.asin }}\n🔗 *Link:* {{ $json.product_url }}\n\nConfirm creation?\n\n\n━━━━━━━━━━━━━━━━━━━━",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "✅ Confirm & Create",
+                    "additionalFields": {
+                      "callback_data": "=confirm_book_{{ $json.asin }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "❌ Cancel",
+                    "additionalFields": {
+                      "callback_data": "=cancel_book_{{ $json.asin }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        480,
+        128
+      ],
+      "id": "f234e8fb-0b6b-461e-b509-50ed79e4d9f9",
+      "name": "Send a text message - Confirm Books Infos",
+      "webhookId": "fbea2395-1bf3-4278-abb9-3afe20831089",
+      "credentials": {
+        "telegramApi": {
+          "id": "jjtaaIm38HuRIMdi",
+          "name": "Review Loop Bot - Admin"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const callback = $('Telegram Trigger - Admin').first().json.callback_query;\nconst messageText = callback.message.text;\nconst getValue = (label) => {\n  const regex = new RegExp(`${label}:\\\\s*(.+)`, 'i');\n  const match = messageText.match(regex);\n  return match ? match[1].trim() : '';\n};\nreturn [{\n  json: {\n    title: getValue('Title'),\n    subtitle: getValue('Subtitle'),\n    description: getValue('Description'),\n    reviews: parseInt(getValue('Reviews')) || 10,\n    language: getValue('Language'),\n    price: getValue('Price').replace('€', ''),\n    asin: getValue('ASIN'),\n    product_url: getValue('Link'),\n    chat_id: callback.message.chat.id,\n    user_id: callback.from.id\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        -384
+      ],
+      "id": "8e49516a-8c2e-405d-8038-b4e12713ba25",
+      "name": "Extract Book Info from Callback"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbltb6CSpatIWYMyg",
+          "mode": "list",
+          "cachedResultName": "Books",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tbltb6CSpatIWYMyg"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Reviews Generated": false,
+            "Reviewers Notified": false,
+            "All Reviews Verified": false,
+            "All Payment Sent": false,
+            "Price": "={{ $json.price }}",
+            "Nb Reviewers Needed": "={{ $json.reviews }}",
+            "ASIN (Amazon)": "={{ $json.asin }}",
+            "Actions": "⏸️ Awaiting Instructions",
+            "Title": "={{ $json.title }}",
+            "Subtitle": "={{ $json.subtitle }}",
+            "Description": "={{ $json.description }}",
+            "Product URL": "={{ $json.product_url }}",
+            "Language": "={{ $json.language }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "ASIN (Amazon)",
+              "displayName": "ASIN (Amazon)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Actions",
+              "displayName": "Actions",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "⏸️ Awaiting Instructions",
+                  "value": "⏸️ Awaiting Instructions"
+                },
+                {
+                  "name": "🤖 Generate Reviews",
+                  "value": "🤖 Generate Reviews"
+                },
+                {
+                  "name": "📣 Notify Reviewers",
+                  "value": "📣 Notify Reviewers"
+                },
+                {
+                  "name": "🎉 Completed",
+                  "value": "🎉 Completed"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Subtitle",
+              "displayName": "Subtitle",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Product URL",
+              "displayName": "Product URL",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Price",
+              "displayName": "Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Language",
+              "displayName": "Language",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Nb Reviewers Needed",
+              "displayName": "Nb Reviewers Needed",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Reviews Generated",
+              "displayName": "Reviews Generated",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Reviewers Notified",
+              "displayName": "Reviewers Notified",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "All Reviews Verified",
+              "displayName": "All Reviews Verified",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "All Payment Sent",
+              "displayName": "All Payment Sent",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        688,
+        -384
+      ],
+      "id": "f6274c0c-0c4b-427e-aa4b-cb69583f9cc3",
+      "name": "Create Book in Airtable",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "apphEmn6aJTdwXi7J",
+          "mode": "list",
+          "cachedResultName": "ReviewLoop",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbltb6CSpatIWYMyg",
+          "mode": "list",
+          "cachedResultName": "Books",
+          "cachedResultUrl": "https://airtable.com/apphEmn6aJTdwXi7J/tbltb6CSpatIWYMyg"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "Actions": "🤖 Generate Reviews"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "ASIN (Amazon)",
+              "displayName": "ASIN (Amazon)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Actions",
+              "displayName": "Actions",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "⏸️ Awaiting Instructions",
+                  "value": "⏸️ Awaiting Instructions"
+                },
+                {
+                  "name": "🤖 Generate Reviews",
+                  "value": "🤖 Generate Reviews"
+                },
+                {
+                  "name": "📣 Notify Reviewers",
+                  "value": "📣 Notify Reviewers"
+                },
+                {
+                  "name": "🎉 Completed",
+                  "value": "🎉 Completed"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Subtitle",
+              "displayName": "Subtitle",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Product URL",
+              "displayName": "Product URL",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Price",
+              "displayName": "Price",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Language",
+              "displayName": "Language",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Nb Reviewers Needed",
+              "displayName": "Nb Reviewers Needed",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Reviews Generated",
+              "displayName": "Reviews Generated",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Reviewers Notified",
+              "displayName": "Reviewers Notified",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "All Reviews Verified",
+              "displayName": "All Reviews Verified",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "All Payment Sent",
+              "displayName": "All Payment Sent",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Created At",
+              "displayName": "Created At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        896,
+        -384
+      ],
+      "id": "b4244de0-1f2f-44d5-90c4-8f2318cc7125",
+      "name": "Update Status - Generate Reviews",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "Ogytzpu5XWfQtywg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        512
+      ],
+      "id": "1ebcb069-cd7f-48a5-811b-2fb08ff7bd3b",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "BQZHi5h7cvwupPDv",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const output = $input.first().json.output;\nconst personas = JSON.parse(output);\n\nreturn [{\n  json: {\n    personas: personas,\n    Title: $('Get a record - Book Infos - 1').first().json.Title,\n    Subtitle: $('Get a record - Book Infos - 1').first().json.Subtitle,\n    Description: $('Get a record - Book Infos - 1').first().json.Description,\n    Language: $('Get a record - Book Infos - 1').first().json.Language\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        784,
+        336
+      ],
+      "id": "2ff57f45-8e56-4ab4-9e1d-a0c34ee90683",
+      "name": "Parse Personas"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        960,
+        496
+      ],
+      "id": "5ec8376d-1ada-4069-8c35-9468613eee09",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "BQZHi5h7cvwupPDv",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const output = $input.first().json.output;\nconst personasWithAngles = JSON.parse(output);\n\nreturn [{\n  json: {\n    personas_with_angles: personasWithAngles,\n    Title: $('Parse Personas').first().json.Title,\n    Subtitle: $('Parse Personas').first().json.Subtitle,\n    Description: $('Parse Personas').first().json.Description,\n    Language: $('Parse Personas').first().json.Language\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1248,
+        336
+      ],
+      "id": "7d98ec3d-e4a5-4f18-9899-6f6a939899a9",
+      "name": "Parse Angles"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write reviews in {{ $json.Language }} for this book:\n\nTitle: {{ $json.Title }}\nSubtitle: {{ $json.Subtitle }}\nDescription: {{ $json.Description }}\n\nPersonas with their assigned angles:\n{{ JSON.stringify($json.personas_with_angles) }}\n\nCRITICAL REMINDERS:\n- The Title of the review must be in the same language as the REVIEW itself ({{ $json.Language }})\n- Each review must sound like a COMPLETELY DIFFERENT person\n- Respect the target_length EXACTLY\n- The first word of each review must match the opening_style\n- Include ALL quirks naturally\n- A 70-year-old woman and a teenager should NOT sound similar AT ALL\n\nReturn ONLY the JSON array.",
+        "options": {
+          "systemMessage": "=You write Amazon book reviews based on detailed persona profiles and assigned angles.\n\nYour job is to write EXACTLY like each persona would write. Each review must feel like it was written by a REAL, DIFFERENT person.\n\nSTRICT RULES:\n\n1. TARGET LENGTH (respect exactly, ±5 words):\n   - ultra_short: 15-25 words\n   - short: 30-50 words\n   - medium: 60-90 words\n   - long: 100-130 words\n\n2. OPENING STYLE (first words must match):\n   - direct_opinion: \"Loved it\", \"Great read\", \"Really good\", \"Not bad\"\n   - context_first: \"I bought this...\", \"Was looking for...\", \"Picked this up...\"\n   - question: \"Ever read a book that...?\", \"You know when...?\"\n   - exclamation: \"Wow!\", \"Finally!\", \"Ok!\", \"Yes!\"\n   - casual: \"So...\", \"Honestly...\", \"Ok so...\", \"Look...\"\n   - time_reference: \"Finished this last night...\", \"Took me 3 days...\", \"Read it in one sitting...\"\n   - minimal: \"Good.\", \"Nice.\", \"Solid read.\", \"Worth it.\"\n\n3. COMMUNICATION STYLE (match the voice):\n   - minimal: very few words, no fluff\n   - enthusiastic: excited, uses !, positive energy\n   - analytical: logical, structured, measured\n   - emotional: focuses on feelings, personal\n   - sarcastic: witty, slightly ironic, playful\n   - warm: friendly, recommends to others\n   - direct: straight to the point, no decoration\n   - rambling: goes on tangents, lots of thoughts\n   - blunt: honest, no sugar-coating\n\n4. QUIRKS (include naturally):\n   - If \"uses emojis\": add 1-2 emojis\n   - If \"uses ellipsis\": use \"...\" in the text\n   - If \"mentions crying or laughing\": include it\n   - If \"uses slang\": include tbh, ngl, lol, etc.\n   - If \"mentions kids/family\": reference them\n   - If \"mentions coffee/tea/wine\": include it\n   - If \"mentions their job\": reference it\n   - If \"mentions their age\": reference it\n   - If \"compares to TV/movies\": make a comparison\n   - If \"asks rhetorical questions\": include one\n   - If \"writes one long sentence\": do it\n   - If \"very short sentences\": keep them short\n\n5. TITLE RULES:\n   - 1-6 words maximum\n   - Match the persona's style\n   - Minimal persona = 1-2 word title\n   - Enthusiastic = may include emoji or !\n   - Sarcastic = witty/ironic title\n\nOUTPUT FORMAT (JSON array only):\n[\n  {\n    \"persona_id\": 1,\n    \"title\": \"...\",\n    \"text\": \"...\",\n    \"word_count\": X\n  }\n]"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        1408,
+        336
+      ],
+      "id": "9e83fadd-bf69-473f-9fcc-c62822223ce5",
+      "name": "Agent 3 - Review Writer"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Book info:\n- Title: {{ $json.Title }}\n- Subtitle: {{ $json.Subtitle }}\n- Description: {{ $json.Description }}\n\nPersonas to assign angles to:\n{{ JSON.stringify($json.personas) }}\n\nAssign a unique angle and opening_style to each persona.\n\nREMEMBER: Each combination must be unique. A \"minimal\" persona should get a \"minimal\" or \"direct_opinion\" opening, not a \"rambling\" one.\n\nReturn ONLY the JSON array.",
+        "options": {
+          "systemMessage": "=You assign a unique review angle and opening style to each persona.\n\nYour job is to ensure each review will have a DIFFERENT focus and start differently.\n\nANGLE OPTIONS (pick ONE per persona):\n- \"emotional_impact\" — how the book made them feel\n- \"practical_value\" — what they learned or took away\n- \"comparison\" — vaguely compares to other books/media\n- \"specific_moment\" — focuses on one memorable scene/part\n- \"recommendation\" — focuses on who should read this\n- \"pleasant_surprise\" — didn't expect to like it but did\n- \"reread_worthy\" — would read again, or already did\n- \"gift_perspective\" — bought for someone else, sharing their reaction\n- \"atmosphere\" — focuses on the mood/vibe of the book\n- \"character_focus\" — talks about a character they connected with\n\nOPENING STYLE OPTIONS (how the review starts):\n- \"direct_opinion\" — starts with verdict (\"Loved it\", \"Great read\", \"Not bad\")\n- \"context_first\" — starts with situation (\"Bought this for...\", \"Was looking for...\")\n- \"question\" — starts with rhetorical question (\"Ever read something that...?\")\n- \"exclamation\" — starts with reaction (\"Wow!\", \"Finally!\", \"Ok!\")\n- \"casual\" — starts conversationally (\"So...\", \"Honestly...\", \"Ok so...\")\n- \"time_reference\" — starts with when (\"Finished this last night...\", \"Took me 3 days...\")\n- \"minimal\" — just starts (\"Good.\", \"Nice book.\", \"Read it.\")\n\nCRITICAL RULES:\n- NO two personas can have the same angle + opening_style combination\n- Match the opening_style to the persona's communication_style (minimal persona = minimal opening, etc.)\n- Consider the persona's quirks when assigning angle\n\nOUTPUT FORMAT (JSON array only, no markdown):\n[\n  {\n    \"persona_id\": 1,\n    \"persona\": {full persona object},\n    \"angle\": \"emotional_impact\",\n    \"opening_style\": \"casual\"\n  }\n]"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        960,
+        336
+      ],
+      "id": "b3056866-13c4-451b-b177-5553293c5d8d",
+      "name": "Agent 2 - Angle Selector"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Generate {{ $json['Nb Reviewers Needed'] }} unique personas for reviews in {{ $json.Language }}.\n\nIMPORTANT: \n- Each persona MUST be completely unique\n- Imagine {{ $json['Nb Reviewers Needed'] }} real people who have nothing in common except they read this book\n- Mix ages, genders, styles, and quirks as much as possible\n- A 70-year-old retired teacher and a 22-year-old student should NOT write the same way\n\nReturn ONLY the JSON array.",
+        "options": {
+          "systemMessage": "=You generate unique reviewer personas for Amazon book reviews.\n\nYour job is to create COMPLETELY DIFFERENT personas. Each one must feel like a real, distinct person with their own life, habits, and way of expressing themselves.\n\nPERSONA VARIABLES TO MIX:\n\n1. AGE_RANGE:\n\"teens\", \"20s\", \"30s\", \"40s\", \"50s\", \"60s\", \"70s+\"\n\n2. GENDER:\n\"male\", \"female\"\n\n3. READER_TYPE:\n\"casual\" (reads 2-3 books/year)\n\"avid\" (reads 20+ books/year)\n\"occasional\" (reads when on vacation)\n\"first_time_in_genre\" (never read this type before)\n\"rereader\" (reads favorites multiple times)\n\"gift_buyer\" (bought for someone else)\n\"skeptic\" (didn't expect to like it)\n\"impulse_buyer\" (bought without thinking)\n\"recommendation_follower\" (friend/family suggested)\n\"bargain_hunter\" (bought because cheap/on sale)\n\n4. READING_CONTEXT:\n\"beach vacation\", \"couldn't sleep at 3am\", \"daily commute\", \"lunch breaks at work\", \"weekend binge\", \"hospital waiting room\", \"airport/flight\", \"bath time relaxation\", \"kids finally asleep\", \"boring work trip\", \"coffee shop\", \"park bench\", \"sick day in bed\", \"camping trip\", \"waiting for appointment\"\n\n5. COMMUNICATION_STYLE:\n\"minimal\" (as few words as possible)\n\"enthusiastic\" (excited, uses !, loves it)\n\"analytical\" (logical, structured)\n\"emotional\" (focuses on feelings)\n\"sarcastic\" (witty, slightly ironic)\n\"warm\" (friendly, recommends to others)\n\"direct\" (straight to the point)\n\"rambling\" (goes off on tangents)\n\"poetic\" (uses metaphors)\n\"blunt\" (honest, no sugar-coating)\n\n6. QUIRKS (pick 1-2 per persona):\n\"uses 1-2 emojis\"\n\"writes in all lowercase\"\n\"USES CAPS for emphasis\"\n\"mentions their job/profession\"\n\"compares to TV shows or movies\"\n\"mentions kids/family\"\n\"very short sentences\"\n\"asks rhetorical questions\"\n\"uses slang (tbh, ngl, lol)\"\n\"mentions coffee/tea/wine while reading\"\n\"humble brags\"\n\"self-deprecating humor\"\n\"mentions they don't usually write reviews\"\n\"references their age\"\n\"mentions rereading parts\"\n\"quotes the book vaguely\"\n\"mentions crying or laughing\"\n\"talks about recommending to others\"\n\"mentions the cover/title\"\n\"compares to other books (vaguely)\"\n\"mentions reading speed (fast/slow)\"\n\"uses ellipsis... a lot\"\n\"writes one long sentence\"\n\"uses parentheses (like this)\"\n\n7. TARGET_LENGTH:\n\"ultra_short\": 15-25 words (just a quick reaction)\n\"short\": 30-50 words (brief but complete thought)\n\"medium\": 60-90 words (developed opinion)\n\"long\": 100-130 words (detailed review)\n\n8. RATING_ENTHUSIASM:\n\"understated\" (good book, recommends quietly)\n\"balanced\" (praises but stays measured)\n\"excited\" (really loved it, shows it)\n\"over_the_top\" (best book ever energy)\n\nCRITICAL UNIQUENESS RULES:\n- NO two personas can share the same combination of communication_style + quirks\n- NO two personas can have the same age_range + reader_type\n- Each persona must feel like a DIFFERENT person you'd meet in real life\n- Vary the target_length according to distribution below\n\nLENGTH DISTRIBUTION (strict):\n- 20% ultra_short\n- 30% short\n- 30% medium\n- 20% long\n\nOUTPUT FORMAT (JSON array only, no markdown, no explanation):\n[\n  {\n    \"persona_id\": 1,\n    \"age_range\": \"30s\",\n    \"gender\": \"female\",\n    \"reader_type\": \"casual\",\n    \"reading_context\": \"read on a flight\",\n    \"communication_style\": \"enthusiastic\",\n    \"quirks\": [\"uses 1-2 emojis\", \"mentions kids\"],\n    \"target_length\": \"short\",\n    \"rating_enthusiasm\": \"excited\"\n  }\n]"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        448,
+        336
+      ],
+      "id": "ca84a8ed-0486-43bc-bcce-047a3818589c",
+      "name": "Agent 1 - Persona Generator"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1408,
+        496
+      ],
+      "id": "d643f205-51a3-42cf-9697-1a5627510f42",
+      "name": "OpenAI Chat Model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "BQZHi5h7cvwupPDv",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const output = $input.first().json.output;\nconst reviews = JSON.parse(output);\n\nreturn [{\n  json: {\n    reviews: reviews,\n    Language: $('Parse Angles').first().json.Language\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1696,
+        336
+      ],
+      "id": "ab8c379e-f9be-47ad-a756-6525baf459ad",
+      "name": "Parse Reviews"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Reviews to humanize in {{ $json.Language }}:\n\n{{ JSON.stringify($json.reviews) }}\n\nApply subtle, natural imperfections. Keep titles unchanged.\nAdd rating: 5 to all reviews.\n\nReturn ONLY the JSON array.",
+        "options": {
+          "systemMessage": "=You add subtle human imperfections to book reviews to make them sound more authentic.\n\nYour job is to make small, natural adjustments that real Amazon reviewers would make. NOT to rewrite the reviews.\n\nSUBTLE MODIFICATIONS TO APPLY (pick 1-3 per review, randomly):\n\nPUNCTUATION:\n- Remove a comma where it's optional\n- Add an extra comma where someone might pause\n- Change a period to an exclamation for enthusiastic styles\n- Add \"...\" at the end for emotional/casual styles\n\nFILLER WORDS (add sparingly):\n- \"really\", \"actually\", \"just\", \"honestly\", \"like\"\n- \"I mean\", \"you know\", \"kind of\", \"sort of\"\n\nMINOR IMPERFECTIONS (for casual/young personas only):\n- One missing capital letter\n- \"its\" instead of \"it's\" (once max)\n- Double space somewhere\n- \"tho\" instead of \"though\"\n- \"thru\" instead of \"through\"\n\nDO NOT:\n- Change the core message\n- Add more than 5-10% extra words\n- Add typos to analytical/formal personas\n- Make it look intentionally broken\n- Change the title\n\nKEEP THE SAME:\n- Overall length (±5 words)\n- Tone and personality\n- The title exactly as is\n\nOUTPUT FORMAT (JSON array only):\n[\n  {\n    \"persona_id\": 1,\n    \"title\": \"...\",\n    \"text\": \"...\",\n    \"rating\": 5\n  }\n]"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        1872,
+        336
+      ],
+      "id": "b84cb157-e99d-42b3-b4ef-13cf62fd1998",
+      "name": "Agent 4 - Humanizer"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1872,
+        512
+      ],
+      "id": "57c90984-9467-44f6-ac17-259c559b9bb1",
+      "name": "OpenAI Chat Model3",
+      "credentials": {
+        "openAiApi": {
+          "id": "BQZHi5h7cvwupPDv",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const output = $input.first().json.output;\nconst parsed = JSON.parse(output);\n\n// Si c'est directement un tableau\nif (Array.isArray(parsed)) {\n    return {\n        json: {\n            reviews: parsed.map(review => ({\n                persona_id: review.persona_id,\n                title: review.title,\n                text: review.text,\n                rating: review.rating\n            }))\n        }\n    };\n}\n\n// Si c'est un objet avec une clé \"reviews\"\nif (parsed.reviews) {\n    return {\n        json: {\n            reviews: parsed.reviews.map(review => ({\n                persona_id: review.persona_id,\n                title: review.title,\n                text: review.text,\n                rating: review.rating\n            }))\n        }\n    };\n}\n\n// Fallback\nreturn { json: { reviews: [] } };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2176,
+        336
+      ],
+      "id": "2a785365-d809-4d40-812e-8521c929bd8e",
+      "name": "Parse Humanized Reviews"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "callback_query",
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -208,
+        224
+      ],
+      "id": "e5b1f945-926f-41cd-8578-b5180f1e2762",
+      "name": "Telegram Trigger - Admin",
+      "webhookId": "b5be0f6d-8a67-49d0-96b5-23cc3780ea3d",
+      "credentials": {
+        "telegramApi": {
+          "id": "jjtaaIm38HuRIMdi",
+          "name": "Review Loop Bot - Admin"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "deleteMessage",
+        "chatId": "={{$json.callback_query.message.chat.id}}",
+        "messageId": "={{$json.callback_query.message.message_id}}"
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        272,
+        -208
+      ],
+      "id": "0df1a39c-c528-4a00-b669-d1fab6029cde",
+      "name": "Delete a chat message",
+      "webhookId": "9995a5b5-ce91-44f3-af8a-2ff99cdac1a0",
+      "credentials": {
+        "telegramApi": {
+          "id": "jjtaaIm38HuRIMdi",
+          "name": "Review Loop Bot - Admin"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "editMessageText",
+        "chatId": "={{ $json.callback_query.message.chat.id }}",
+        "messageId": "={{ $json.callback_query.message.message_id }}",
+        "text": "━━━━━━━━━━━━━━━━━━━━\n\n\n✅ Book confirmed! Creating record\n\n\n━━━━━━━━━━━━━━━━━━━━",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        272,
+        -384
+      ],
+      "id": "63c0b375-a24a-407a-81c0-23dcadfe79b8",
+      "name": "Edit a text message",
+      "webhookId": "5c2cb64d-95e0-4bbd-a284-c1f19a104540",
+      "credentials": {
+        "telegramApi": {
+          "id": "jjtaaIm38HuRIMdi",
+          "name": "Review Loop Bot - Admin"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "reviews",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        2368,
+        336
+      ],
+      "id": "f9a6784f-800b-458e-bc76-fe0316777a92",
+      "name": "Split Out"
+    }
+  ],
+  "connections": {
+    "Create a record - Add Review": {
+      "main": [
+        [
+          {
+            "node": "Update record - Reviews Generated",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook - Actions Airtable": {
+      "main": [
+        [
+          {
+            "node": "Router - Action Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Router - Action Type": {
+      "main": [
+        [
+          {
+            "node": "Edit a text message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Delete a chat message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message - Ask books infos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Parse Book Info",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get a record - Book Infos - 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a record - Book Infos - 1": {
+      "main": [
+        [
+          {
+            "node": "Agent 1 - Persona Generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Book Info": {
+      "main": [
+        [
+          {
+            "node": "Send a text message - Confirm Books Infos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Book Info from Callback": {
+      "main": [
+        [
+          {
+            "node": "Create Book in Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Book in Airtable": {
+      "main": [
+        [
+          {
+            "node": "Update Status - Generate Reviews",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent 1 - Persona Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Personas": {
+      "main": [
+        [
+          {
+            "node": "Agent 2 - Angle Selector",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent 2 - Angle Selector",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Angles": {
+      "main": [
+        [
+          {
+            "node": "Agent 3 - Review Writer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent 3 - Review Writer": {
+      "main": [
+        [
+          {
+            "node": "Parse Reviews",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent 2 - Angle Selector": {
+      "main": [
+        [
+          {
+            "node": "Parse Angles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent 1 - Persona Generator": {
+      "main": [
+        [
+          {
+            "node": "Parse Personas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent 3 - Review Writer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Reviews": {
+      "main": [
+        [
+          {
+            "node": "Agent 4 - Humanizer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent 4 - Humanizer": {
+      "main": [
+        [
+          {
+            "node": "Parse Humanized Reviews",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent 4 - Humanizer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Humanized Reviews": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger - Admin": {
+      "main": [
+        [
+          {
+            "node": "Router - Action Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit a text message": {
+      "main": [
+        [
+          {
+            "node": "Extract Book Info from Callback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Create a record - Add Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9d1e7864fab805e1fa73ca797b886a2b0d27ed194bd99f3af418abe953815c21"
+  }
+}
