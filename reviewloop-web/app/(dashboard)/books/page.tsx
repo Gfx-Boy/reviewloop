@@ -4,7 +4,8 @@ import { useEffect, useState, useCallback } from "react"
 import { useRouter } from "next/navigation"
 import { supabase } from "@/lib/supabase"
 import { useRealtimeRefresh } from "@/lib/use-realtime"
-import { friendlyError } from "@/lib/errors"
+import { friendlyError, friendlyBackendError } from "@/lib/errors"
+import { backendPost, backendDelete } from "@/lib/backend"
 import type { Book, Country } from "@/lib/types"
 import { COUNTRIES, COUNTRY_LANGUAGE, COUNTRY_CURRENCY, COUNTRY_FLAG, buildProductUrl } from "@/lib/types"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -18,7 +19,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { Plus, Trash2, Circle } from "lucide-react"
+import { MarketTimingDialog } from "@/components/market-timing-dialog"
+import { Plus, Trash2, Circle, Clock } from "lucide-react"
 
 const toastStyle = (ok: boolean) => `fixed top-4 right-4 z-50 rounded-lg px-4 py-3 text-sm font-medium shadow-lg ${ok ? "bg-green-950 text-green-200 border border-green-800" : "bg-red-950 text-red-200 border border-red-800"}`
 
@@ -38,9 +40,13 @@ export default function BooksPage() {
   const [form, setForm] = useState({
     asin: "", title: "", subtitle: "", description: "", price: "",
     country: "Germany" as Country, nb_reviewers_needed: "5",
+    book_format: "kindle" as "kindle" | "paperback",
+    paperback_payout: "5",
+    kindle_asin: "",
   })
   const [toast, setToast] = useState<{ msg: string; ok: boolean } | null>(null)
   const showToast = (msg: string, ok = true) => { setToast({ msg, ok }); setTimeout(() => setToast(null), 4000) }
+  const [timingOpen, setTimingOpen] = useState(false)
 
   const loadBooks = useCallback(async () => {
     const { data: booksData, error: booksError } = await supabase
@@ -59,7 +65,9 @@ export default function BooksPage() {
 
     const { data: assignments } = await supabase
       .from("assignments")
-      .select("book_id, purchase_screenshot_url, purchase_screenshot_verified, proof_screenshot_url, human_verified_screenshot, payment_sent")
+      .select("book_id, status, purchase_screenshot_url, purchase_screenshot_verified, proof_screenshot_url, human_verified_screenshot, payment_sent")
+      // Exclude unassigned stubs (Generated) and declined assignments — not real reviewers.
+      .not("status", "in", '("Generated","Declined")')
 
     const assignMap = new Map<string, { pendingPurchase: number; pendingReview: number; completedCount: number; totalAssignments: number }>()
     for (const a of assignments || []) {
@@ -68,7 +76,8 @@ export default function BooksPage() {
       m.totalAssignments++
       if (a.purchase_screenshot_url && !a.purchase_screenshot_verified) m.pendingPurchase++
       if (a.proof_screenshot_url && !a.human_verified_screenshot) m.pendingReview++
-      if (a.human_verified_screenshot && a.payment_sent) m.completedCount++
+      // A review is "completed" once admin verifies it; payment_sent is async and lags.
+      if (a.human_verified_screenshot) m.completedCount++
     }
 
     const enriched: BookWithCounts[] = books.map((b) => ({
@@ -85,8 +94,11 @@ export default function BooksPage() {
   // Live updates: re-fetch when books or assignments change
   useRealtimeRefresh(["books", "assignments"], loadBooks)
 
-  const wipBooks = books.filter((b) => b.actions !== "completed")
-  const completedBooksArr = books.filter((b) => b.actions === "completed")
+  const isBookCompleted = (b: BookWithCounts) =>
+    b.actions === "completed" ||
+    (b.nb_reviewers_needed > 0 && b.completedCount >= b.nb_reviewers_needed)
+  const wipBooks = books.filter((b) => !isBookCompleted(b))
+  const completedBooksArr = books.filter((b) => isBookCompleted(b))
 
   const groupByCountry = (list: BookWithCounts[]) => {
     const groups: Record<string, BookWithCounts[]> = {}
@@ -103,7 +115,7 @@ export default function BooksPage() {
 
   const handleAdd = async () => {
     const country = form.country as Country
-    const { error } = await supabase.from("books").insert({
+    const res = await backendPost("/api/books", {
       asin: form.asin,
       title: form.title,
       subtitle: form.subtitle,
@@ -113,30 +125,38 @@ export default function BooksPage() {
       language: COUNTRY_LANGUAGE[country],
       country: country,
       nb_reviewers_needed: parseInt(form.nb_reviewers_needed) || 5,
+      book_format: form.book_format,
+      paperback_payout: parseFloat(form.paperback_payout) || 5,
+      kindle_asin: form.book_format === "paperback" ? (form.kindle_asin.trim() || null) : null,
       actions: "awaiting_instructions",
       reviews_generated: false,
       reviewers_notified: false,
       all_reviews_verified: false,
       all_payment_sent: false,
     })
-    if (error) {
-      showToast(friendlyError(error), false)
+    if (!res.success) {
+      showToast(friendlyBackendError(res), false)
       return
     }
     setAddOpen(false)
-    setForm({ asin: "", title: "", subtitle: "", description: "", price: "", country: "Germany", nb_reviewers_needed: "5" })
+    setForm({ asin: "", title: "", subtitle: "", description: "", price: "", country: "Germany", nb_reviewers_needed: "5", book_format: "kindle", paperback_payout: "5", kindle_asin: "" })
     showToast("Book added successfully")
     loadBooks()
   }
 
   const handleDeleteSelected = async () => {
     if (selected.size === 0) return
-    if (!confirm(`Delete ${selected.size} book(s)? This cannot be undone.`)) return
+    if (!confirm(`Delete ${selected.size} book(s)? Telegram chats will be cleaned up. This cannot be undone.`)) return
     const ids = Array.from(selected)
-    const { error } = await supabase.from("books").delete().in("id", ids)
-    if (error) { showToast("Failed to delete: " + error.message, false); return }
+    const asins = books.filter((b) => ids.includes(b.id)).map((b) => b.asin)
+    let failed = 0
+    for (const asin of asins) {
+      const res = await backendDelete(`/api/books/${asin}`)
+      if (!res.success) failed++
+    }
     setSelected(new Set())
-    showToast(`${ids.length} book(s) deleted`)
+    if (failed > 0) showToast(`${asins.length - failed} deleted, ${failed} failed`, false)
+    else showToast(`${asins.length} book(s) deleted`)
     loadBooks()
   }
 
@@ -181,7 +201,12 @@ export default function BooksPage() {
                 </TableCell>
                 <TableCell>
                   <div>
-                    <div className="font-medium">{book.title}</div>
+                    <div className="font-medium flex items-center gap-2">
+                      {book.title}
+                      {book.book_format === "paperback" && (
+                        <span className="inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-semibold bg-amber-950 text-amber-300">PB</span>
+                      )}
+                    </div>
                     {book.subtitle && <div className="text-xs text-muted-foreground">{book.subtitle}</div>}
                   </div>
                 </TableCell>
@@ -235,11 +260,16 @@ export default function BooksPage() {
               <Trash2 className="mr-1 h-4 w-4" /> Remove ({selected.size})
             </Button>
           )}
+          <Button variant="outline" onClick={() => setTimingOpen(true)}>
+            <Clock className="mr-1 h-4 w-4" /> Market Timing
+          </Button>
           <Button onClick={() => setAddOpen(true)}>
             <Plus className="mr-1 h-4 w-4" /> Add Book
           </Button>
         </div>
       </div>
+
+      <MarketTimingDialog open={timingOpen} onOpenChange={setTimingOpen} onSaved={showToast} />
 
       <Tabs defaultValue="wip">
         <TabsList>
@@ -267,18 +297,30 @@ export default function BooksPage() {
             <DialogTitle>Add New Book</DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
-            <div className="space-y-2">
-              <Label>Country</Label>
-              <Select value={form.country} onValueChange={(v) => setForm({ ...form, country: v as Country })}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  {COUNTRIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
-                </SelectContent>
-              </Select>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label>Country</Label>
+                <Select value={form.country} onValueChange={(v) => setForm({ ...form, country: v as Country })}>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    {COUNTRIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label>Format</Label>
+                <Select value={form.book_format} onValueChange={(v) => setForm({ ...form, book_format: v as "kindle" | "paperback", kindle_asin: "", paperback_payout: "5" })}>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="kindle">Kindle</SelectItem>
+                    <SelectItem value="paperback">Paperback</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>ASIN</Label>
+                <Label>ASIN {form.book_format === "paperback" && <span className="text-muted-foreground">(Paperback)</span>}</Label>
                 <Input value={form.asin} onChange={(e) => setForm({ ...form, asin: e.target.value })} placeholder="B0XXXXXXXX" />
               </div>
               <div className="space-y-2">
@@ -286,6 +328,20 @@ export default function BooksPage() {
                 <Input type="number" step="0.01" min="0" onWheel={(e) => e.currentTarget.blur()} value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} placeholder="12.99" />
               </div>
             </div>
+            {form.book_format === "paperback" && (
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label>Kindle ASIN <span className="text-red-400">*</span></Label>
+                  <Input value={form.kindle_asin} onChange={(e) => setForm({ ...form, kindle_asin: e.target.value })} placeholder="B0XXXXXXXX (Kindle twin)" />
+                  <p className="text-xs text-muted-foreground">Linked Kindle ASIN for duplicate prevention</p>
+                </div>
+                <div className="space-y-2">
+                  <Label>Paperback Payout (€)</Label>
+                  <Input type="number" step="0.01" min="0" onWheel={(e) => e.currentTarget.blur()} value={form.paperback_payout} onChange={(e) => setForm({ ...form, paperback_payout: e.target.value })} placeholder="5.00" />
+                  <p className="text-xs text-muted-foreground">Fixed amount paid per paperback review</p>
+                </div>
+              </div>
+            )}
             {autoUrl && (
               <div className="rounded border border-dashed border-muted-foreground/30 px-3 py-2 text-xs text-muted-foreground">
                 Auto URL: <span className="font-mono">{autoUrl}</span>
@@ -310,7 +366,7 @@ export default function BooksPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setAddOpen(false)}>Cancel</Button>
-            <Button onClick={handleAdd} disabled={!form.asin || !form.title || !form.price || parseFloat(form.price) <= 0 || !form.nb_reviewers_needed || parseInt(form.nb_reviewers_needed) <= 0 || (!form.subtitle.trim() && !form.description.trim())}>Add Book</Button>
+            <Button onClick={handleAdd} disabled={!form.asin || !form.title || !form.price || parseFloat(form.price) <= 0 || !form.nb_reviewers_needed || parseInt(form.nb_reviewers_needed) <= 0 || (!form.subtitle.trim() && !form.description.trim()) || (form.book_format === "paperback" && !form.kindle_asin.trim())}>Add Book</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
